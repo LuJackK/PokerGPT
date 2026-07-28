@@ -111,6 +111,26 @@ pairwise session overlap. A compact versioned training bundle is stored at
 `artifacts/pokergpt-pluribus-v0.8.1.zip`; the raw source ZIP is not required on
 the training machine. The v0.8.0 two-way bundle remains a legacy artifact.
 
+The derived named-hero dataset
+`pluribus_6max_100bb_pluribus_hero_only_v1` is also prepared and validated
+under `data/processed/pluribus_hero_only_v1/` without changing the frozen
+session assignment. It contains 8,355/987/493 train/validation/test
+trajectories, 12,952/1,511/706 supervised Pluribus decisions, and
+4,199/478/193 postflop decisions. Every human action is context-only and
+per-trajectory source-name provenance is retained. The vocabulary remains 105
+tokens; because Pluribus has no `RANGE_10_TO_20` target in any split, that
+token is context-only for this dataset and has no invented sizing
+representative.
+
+The first named-hero compute-matched run is complete as
+`runs/pluribus-hero-only-v1-seed4099`. It used the selected 10.8M recipe and
+all 8,000 steps, selecting `best.pt` at step 2,000 with validation loss
+0.807628. Final validation loss rose to 2.440574 while training loss fell to
+0.010822, showing strong overfitting. Replay-aware Pluribus-only validation
+reached 0.752482 overall mapped-action accuracy, 0.642259 postflop
+mapped-action accuracy across 478 decisions, and an illegal-move rate of
+0.003309. The held-out test was not model-evaluated.
+
 ## Model and batching status
 
 `poker_model/model.py` contains the initial roughly 10.8-million-parameter causal
@@ -134,6 +154,42 @@ The first immutable run is `runs/baseline-v081-seed1337`. It completed 8,000
 optimizer steps with CUDA BF16 and a 64-by-2 trajectory batch. Validation selected
 `best.pt` at step 7,750 with loss 0.679179; `latest.pt` is the completed
 step-8,000 state.
+
+The unchanged seed-2027 and seed-4099 replications are also complete. Seed 2027
+selected step 4,500 at validation loss 0.666936, while seed 4099 selected step
+6,500 at 0.651631. Replay-aware validation postflop mapped-action accuracy
+across seeds 1337, 2027, and 4099 is 0.633322, 0.642597, and 0.644584
+respectively (mean 0.640168, sample standard deviation 0.006011). The postflop
+action weakness and comparatively strong conditional sizing behavior replicate.
+
+The seed-1337 baseline-size learning-rate and dropout screens are complete.
+Peak/minimum learning rate `1e-4 / 1e-5` improved postflop mapped-action
+accuracy to 0.650215 and validation loss to 0.616898, so it replaced the
+`3e-4 / 3e-5` center. At that learning rate, dropout `0` improved postflop
+accuracy to 0.657834, overall accuracy to 0.816449, and validation loss to
+0.557760. Dropout `0` is the selected regularization setting. The subsequent
+weight-decay `0.01` screen reached postflop accuracy 0.657171 and validation
+loss 0.562894, versus 0.657834 and 0.557760 at weight decay `0.1`, so `0.1`
+remains selected. These are seed-1337 screening results, not multi-seed
+comparative claims.
+
+The seed-1337 capacity ladder is complete using the selected `1e-4 / 1e-5`
+learning rate, dropout `0`, and weight decay `0.1`. Replay-aware validation
+postflop mapped-action accuracy for the 3.3M, 10.8M, 25.4M, and 85.3M models
+was 0.646240, 0.657834, 0.646903, and 0.653859. The 10.8M selected center also
+had the best validation loss and overall action accuracy while using less
+memory and more throughput than either larger model. It remains the selected
+performance/memory tradeoff; none of the new sizes advances to more seeds.
+
+The pragmatic combined-recipe seed-4099 pretraining candidate is complete as
+`runs/pretrain-selected-v081-seed4099`. It selected `best.pt` at step 7,500
+with validation loss 0.570469; `latest.pt` is the completed step-8,000 state.
+Frozen replay-aware validation across all 9,180 decisions reached 0.652534
+postflop mapped-action accuracy, 0.815904 overall mapped-action accuracy, and
+an illegal-move rate of 0.000871. This improves materially over the unchanged
+seed-4099 baseline, but it is one pragmatic candidate rather than a multi-seed
+comparative result. Its exact identity and validation-only report are recorded;
+the held-out test was not accessed.
 
 The replay-aware evaluator is frozen as `pokergpt-replay-evaluator-v1`. It
 streams exact PHH state, proves trajectory alignment against the prepared
@@ -162,16 +218,19 @@ smoke-test path.
 
 1. Preserve the frozen evaluator, access receipt, candidate identity, and final
    test report without rerunning or revising them.
-2. Replicate the unchanged baseline with seed 2027, followed by seed 4099,
-   before making multi-seed claims.
-3. Confirm whether the held-out postflop action weakness and strong conditional
-   sizing behavior replicate across seeds before choosing an action-focused
-   ablation.
-4. Benchmark 128-by-1 batching separately as a throughput-only change; retain
+2. Preserve the completed seed-4099 combined-recipe candidate and use the same
+   10.8M, `1e-4 / 1e-5`, dropout `0`, weight-decay `0.1` recipe for any paired
+   replications, keeping each seed and run identity explicit.
+3. Preserve the completed Pluribus-named-hero-only seed-4099 run and compare it
+   later against equally sized human-only and mixed-player controls;
+   human-perspective validation is transfer-only.
+4. Use the completed three-seed baseline family as the natural-variance
+   reference for validation-only hyperparameter comparisons.
+5. Benchmark 128-by-1 batching separately as a throughput-only change; retain
    64-by-2 for strict baseline replication unless equivalence is established.
-5. Maintain the concise baseline report containing configuration, validation
+6. Maintain the concise baseline report containing configuration, validation
    learning curve, throughput, memory, checkpoint identity, and final metrics.
-6. Keep the hierarchical action/size head as a later ablation, not a baseline
+7. Keep the hierarchical action/size head as a later ablation, not a baseline
    requirement.
 
 ## Deferred research, not current blockers

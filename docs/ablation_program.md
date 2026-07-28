@@ -58,25 +58,38 @@ python train_poker.py configs/baseline_v0.8.1.json --run-id hp-lr6e4-v081-seed13
 Dropout, after selecting the learning rate:
 
 ```powershell
-python train_poker.py configs/baseline_v0.8.1.json --run-id hp-drop0-v081-seed1337 --set model.dropout=0.0
-python train_poker.py configs/baseline_v0.8.1.json --run-id hp-drop20-v081-seed1337 --set model.dropout=0.2
+python train_poker.py configs/baseline_v0.8.1.json --run-id hp-drop0-v081-seed1337 --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0
+python train_poker.py configs/baseline_v0.8.1.json --run-id hp-drop20-v081-seed1337 --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.2
 ```
 
 Weight decay, after selecting learning rate and dropout:
 
 ```powershell
-python train_poker.py configs/baseline_v0.8.1.json --run-id hp-wd001-v081-seed1337 --set training.weight_decay=0.01
+python train_poker.py configs/baseline_v0.8.1.json --run-id hp-wd001-v081-seed1337 --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0 --set training.weight_decay=0.01
 ```
 
 Do not combine winners silently: give every combined recipe its own run ID and
 resolved config. Confirm a winning recipe at seeds 2027 and 4099 before making
 a comparative claim.
 
+The seed-1337 learning-rate, dropout, and weight-decay screens completed on
+2026-07-28.
+Peak/minimum learning rate `1e-4 / 1e-5` was selected over the `3e-4` baseline
+and `6e-4`. At the selected learning rate, dropout `0` was selected over `0.1`
+and `0.2`. The complete metrics and decision rationale are recorded in
+`reports/hyperparameter-screen-v081/summary.md`. The selected center for the
+weight-decay screen was `hp-drop0-v081-seed1337`, with weight decay `0.1`.
+The `0.01` arm was 0.066 percentage points worse on postflop mapped-action
+accuracy and 0.92% worse on validation loss, so it did not advance and weight
+decay `0.1` remains selected.
+
 ### 2. Controlled capacity ladder
 
-The capacity study changes only depth, width, and head count. It deliberately
-keeps the baseline optimizer recipe so the first result answers a clean
-question: what does capacity alone change?
+The capacity study changes only depth, width, and head count. After the
+learning-rate and dropout screens completed, the capacity ladder was advanced
+ahead of the weight-decay screen at the user's direction. It uses the selected
+`1e-4 / 1e-5` learning rate and dropout `0`, with weight decay held at `0.1`.
+The 10.8M `hp-drop0-v081-seed1337` run is therefore the paired center.
 
 | Size | Layers | Heads | Embedding | Parameters | Relative to baseline |
 |---|---:|---:|---:|---:|---:|
@@ -85,19 +98,20 @@ question: what does capacity alone change?
 | Medium | 8 | 8 | 512 | 25,392,128 | 2.35x |
 | Large | 12 | 12 | 768 | 85,280,256 | 7.91x |
 
-Run the seed-1337 screen:
+The seed-1337 screen used explicit overrides because the checked-in scale
+templates retain the original baseline recipe:
 
 ```powershell
-python train_poker.py configs/scale_tiny_v0.8.1.json
-python train_poker.py configs/scale_medium_v0.8.1.json
-python train_poker.py configs/scale_large_v0.8.1.json
+python train_poker.py configs/scale_tiny_v0.8.1.json --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0
+python train_poker.py configs/scale_medium_v0.8.1.json --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0
+python train_poker.py configs/scale_large_v0.8.1.json --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0
 ```
 
 Before the full large run, use its unchanged configured schedule with a bounded
 throughput and memory smoke:
 
 ```powershell
-python train_poker.py configs/scale_large_v0.8.1.json --run-id scale-large-85m-v081-smoke --stop-after-steps 50
+python train_poker.py configs/scale_large_v0.8.1.json --run-id scale-large-85m-v081-selected-smoke50 --set training.peak_learning_rate=0.0001 --set training.minimum_learning_rate=0.00001 --set model.dropout=0.0 --stop-after-steps 50
 ```
 
 If 64 trajectories do not fit, lower the microbatch and raise accumulation to
@@ -105,10 +119,13 @@ preserve an effective batch of 128. That creates a throughput-equivalent large
 configuration and must be recorded; it does not change the scientific training
 budget.
 
-The 85.3M model is the current "big" endpoint. A 24-layer, 1,024-wide model
-would contain about 302.5M parameters, but the corpus has only about 50,000
-training trajectories. Do not spend that compute unless the 85.3M run still
-improves validation behavior without a widening train/validation gap.
+All three runs completed on 2026-07-28. The 10.8M selected center retained the
+best postflop action accuracy and validation loss while using less memory and
+more throughput than the 25.4M and 85.3M candidates. Tiny was substantially
+cheaper but lost 1.159 postflop-action points and violated the overall-accuracy
+guardrail. Neither larger model advances to more seeds, and the roughly 302.5M
+endpoint remains deferred. Exact results and the tradeoff decision are in
+`reports/capacity-screen-v081/summary.md`.
 
 ### 3. Action-focused ablations
 

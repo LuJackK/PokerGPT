@@ -288,6 +288,8 @@ def verify_metadata(meta: Mapping[str, Any], expected: Mapping[str, Any]) -> Non
         "pad_token_id": int(expected["pad_token_id"]),
         "block_size": int(expected["block_size"]),
     }
+    if "dataset_identity" in expected:
+        checks["dataset_identity"] = str(expected["dataset_identity"])
     for key, expected_value in checks.items():
         if key not in meta:
             raise ValueError(f"meta.pkl is missing required key {key!r}")
@@ -790,6 +792,7 @@ class PokerTrainer:
             "preprocessing_identity": {
                 "version": self.meta["version"],
                 "format": self.meta["format"],
+                "dataset_identity": self.meta.get("dataset_identity"),
                 "vocab_size": self.meta["vocab_size"],
                 "block_size": self.meta["block_size"],
             },

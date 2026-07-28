@@ -10,6 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from poker_pipeline.io_utils import read_jsonl
+from poker_pipeline import PLURIBUS_HERO_DATASET_IDENTITY
 from poker_pipeline.manifest import ManifestOptions, build_manifest
 from poker_pipeline.phh import Decision, build_hero_trajectories, parse_document, replay_hand
 from poker_pipeline.prepare import PrepareOptions, prepare_dataset
@@ -385,6 +386,78 @@ class PipelineTests(unittest.TestCase):
             validation["split_group_overlap"],
             {"train-val": 0, "train-test": 0, "val-test": 0},
         )
+
+    def test_named_pluribus_hero_only_artifacts_and_provenance(self) -> None:
+        archive = self.root / "pluribus-named.zip"
+        named_hand = HAND_1.replace("'redacted2'", "'Pluribus'")
+        members = {
+            "train": "data/pluribus/session-a/47.phh",
+            "val": "data/pluribus/session-b/48.phh",
+            "test": "data/pluribus/session-c/49.phh",
+        }
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as target:
+            for member in members.values():
+                target.writestr(member, named_hand)
+        selection = self.root / "selected-named.jsonl"
+        rows = [
+            {
+                "member": member,
+                "source_folder": "pluribus",
+                "split": split,
+                "split_group": str(Path(member).parent).replace("\\", "/"),
+                "selected_player_counts": [6],
+            }
+            for split, member in members.items()
+        ]
+        selection.write_text(
+            "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
+        )
+        output = self.root / "processed-named"
+        stats = prepare_dataset(
+            archive,
+            selection,
+            output,
+            PrepareOptions(
+                block_size=320,
+                audit_samples=1,
+                hero_player_name="Pluribus",
+                dataset_identity=PLURIBUS_HERO_DATASET_IDENTITY,
+            ),
+        )
+        self.assertEqual(
+            stats["writer_trajectories"],
+            {"train": 1, "val": 1, "test": 1},
+        )
+        self.assertEqual(stats["counts"]["split:train:supervised_decisions"], 2)
+        self.assertEqual(
+            stats["token_frequency"]["ACTION_FOLD"]["supervised"], 0
+        )
+        with (output / "meta.pkl").open("rb") as handle:
+            meta = pickle.load(handle)
+        self.assertEqual(meta["dataset_identity"], PLURIBUS_HERO_DATASET_IDENTITY)
+        self.assertEqual(meta["hero_player_name"], "Pluribus")
+        self.assertEqual(meta["sizing_output_tokens"], ["RANGE_0.75_TO_1"])
+        self.assertNotIn("RANGE_10_TO_20", meta["decision_tokens"])
+        self.assertIn("RANGE_10_TO_20", meta["context_only_range_tokens"])
+        self.assertEqual(
+            meta["range_representative_source"],
+            {"RANGE_0.75_TO_1": "named_hero_training_target_median"},
+        )
+        provenance = list(
+            read_jsonl(output / "trajectory_provenance.jsonl")
+        )
+        self.assertEqual(len(provenance), 3)
+        self.assertTrue(
+            all(row["hero_player_name"] == "Pluribus" for row in provenance)
+        )
+        self.assertTrue(
+            all(
+                set(row["supervised_actor_names"]) == {"Pluribus"}
+                for row in provenance
+            )
+        )
+        validation = validate_artifacts(output, selection)
+        self.assertTrue(validation["valid"], validation["errors"])
 
     def test_preparation_rejects_selection_outside_fixed_baseline_contract(self) -> None:
         selection = self.root / "selected-invalid.jsonl"

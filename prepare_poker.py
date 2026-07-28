@@ -16,6 +16,14 @@ def main() -> None:
     parser.add_argument("--max-member-mib", type=float, default=64.0)
     parser.add_argument("--max-members", type=int)
     parser.add_argument("--audit-samples", type=int, default=20)
+    parser.add_argument(
+        "--hero-player-name",
+        help="Write only the named player's complete trajectory (for example, Pluribus).",
+    )
+    parser.add_argument(
+        "--dataset-identity",
+        help="Stable identity for a derived dataset; defaults to the Pluribus hero-only v1 identity.",
+    )
     args = parser.parse_args()
     if args.block_size < 64:
         parser.error("--block-size must be at least 64")
@@ -24,6 +32,8 @@ def main() -> None:
         max_member_bytes=int(args.max_member_mib * 1024 * 1024),
         max_members=args.max_members,
         audit_samples=args.audit_samples,
+        hero_player_name=args.hero_player_name,
+        dataset_identity=args.dataset_identity,
     )
     print(
         json.dumps(

@@ -71,10 +71,18 @@ aggressive action, its range-token error fell to 0.217 and its interval-distance
 MAE was only 0.029 pot. A hierarchical action/size head therefore remains a
 later ablation.
 
-The second experiment should be the exact seed-2027 baseline replication with
-the same representation, architecture, schedule, and 64-by-2 batching. This
-tests whether the postflop fold/check bias and conditional sizing strength are
-stable rather than seed-specific. Seed 4099 should follow before multi-seed
-claims. A 128-by-1 throughput benchmark may be run separately, but should not
-replace the strict replication configuration unless numerical and sampling
-equivalence are established.
+## Baseline replication result
+
+The exact seed-2027 and seed-4099 replications are complete. Replay-aware
+validation postflop mapped-action accuracy was 0.633322, 0.642597, and 0.644584
+at seeds 1337, 2027, and 4099 respectively, for a mean of 0.640168 and sample
+standard deviation of 0.006011. Conditional sizing-range error remained between
+0.220030 and 0.260870. The postflop fold/check weakness and comparatively
+healthy conditional sizing therefore replicate across seeds.
+
+The complete validation-only comparison, checkpoint identities, throughput,
+memory, legality, and per-street metrics are in
+`reports/baseline-replication-v081/summary.md`. The next scientific stage is the
+preregistered baseline-size learning-rate screen. A 128-by-1 throughput
+benchmark remains separate and must not replace 64-by-2 in scientific
+comparisons unless equivalence is established.

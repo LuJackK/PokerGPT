@@ -200,3 +200,35 @@ Use `validate_artifacts.py` after preprocessing to verify framing, token ranges,
 exactly one valid supervised token per decision, rejection of `RANGE_ZERO` as a
 hero target, full-trajectory lengths, token-frequency agreement, and split-group
 isolation.
+
+## Pluribus-named-hero-only derived dataset
+
+The separate dataset identity
+`pluribus_6max_100bb_pluribus_hero_only_v1` reuses the frozen v0.8.1
+selection and session-grouped split assignment but writes only the trajectory
+for the seat whose source player name is exactly `Pluribus`. Hands in which
+Pluribus makes no decision produce no trajectory. Public human actions remain
+chronological context with loss mask zero; every supervised target is a
+Pluribus decision.
+
+The compact artifacts are under
+`data/processed/pluribus_hero_only_v1/`. Full streaming preparation and
+validation produced:
+
+| Split | Trajectories | Decisions | Postflop decisions |
+|---|---:|---:|---:|
+| Train | 8,355 | 12,952 | 4,199 |
+| Validation | 987 | 1,511 | 478 |
+| Test, sealed | 493 | 706 | 193 |
+
+`trajectory_provenance.jsonl` records the source member, hand, split group,
+source hero seat, hero name, and supervised actor name for every written
+trajectory. Validation checks this file against binary trajectory and target
+counts and against the unchanged selection groups.
+
+Sizing representatives are exact medians of Pluribus training targets only.
+Pluribus has no `RANGE_10_TO_20` target in any split, so this token remains in
+the unchanged 105-token vocabulary as context but is not a decision output for
+this derived dataset. No human-derived or deterministic fallback representative
+is used. The 320-token context and no-truncation rule remain unchanged; the
+observed maximum is 223 tokens.

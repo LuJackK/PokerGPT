@@ -1023,3 +1023,321 @@ scaling without severe overfitting. The primary scientific outcome is
 replay-aware validation postflop mapped-action accuracy with preregistered
 overall-action, legality, and sizing guardrails. The frozen seed-1337 test
 evaluation remains untouched.
+
+## 2026-07-28 - Three-seed baseline replication completed
+
+Completed the unchanged v0.8.1 baseline at seeds 2027 and 4099 on the target RTX
+A4000 with CUDA BF16, 64-by-2 batching, and the full 8,000-step schedule. Seed
+2027 selected step 4,500 at trainer validation loss 0.666936; seed 4099 selected
+step 6,500 at 0.651631. Both completed checkpoints, immutable run identities,
+and candidate-specific replay-aware validation reports are recorded under
+`runs/` and `reports/`. The new resolved configs differ from seed 1337 only by
+run ID and seed. Their train/validation file hashes match the original run;
+their dataset fingerprint digest differs because current training correctly
+excludes sealed test files from normal-run fingerprinting.
+
+Replay-aware validation used all 9,180 validation decisions and did not access
+the held-out test split. Postflop mapped-action accuracy was 0.633322, 0.642597,
+and 0.644584 at seeds 1337, 2027, and 4099 respectively, for a mean of 0.640168
+and sample standard deviation of 0.006011. Overall mapped-action accuracy was
+0.773203, 0.773203, and 0.781481. Conditional sizing-range error was 0.244006,
+0.220030, and 0.260870, while illegal-move counts were eight, four, and three.
+The postflop action weakness and comparatively healthy conditional sizing
+therefore replicate across seeds. Proceed to the baseline-size learning-rate
+screen before dropout, weight decay, or capacity experiments.
+
+The final-test JSON and freeze-manifest JSON still match their recorded hashes.
+Strict frozen-file verification exposes a pre-existing clean-checkout mismatch
+in `poker_pipeline/legality.py`: Git contains one fewer trailing LF byte than
+the freeze manifest. Adding that byte in memory reproduces the manifest hash
+exactly, and no executable code differs. The frozen source file was not edited
+during these runs.
+
+## 2026-07-28 - Learning-rate and dropout screens completed
+
+Completed the seed-1337 baseline-size learning-rate screen at peak/minimum
+rates `1e-4 / 1e-5`, the baseline `3e-4 / 3e-5`, and `6e-4 / 6e-5`. All runs
+used the unchanged v0.8.1 data, 10.8M-parameter architecture, CUDA BF16,
+64-by-2 batching, and 8,000-step schedule. The selected checkpoints had trainer
+validation losses 0.616898, 0.679179, and 0.681213 respectively. Replay-aware
+validation postflop mapped-action accuracies were 0.650215, 0.633322, and
+0.635972; overall accuracies were 0.792810, 0.773203, and 0.771895. The `1e-4`
+candidate improved the primary metric by 1.690 percentage points and loss by
+9.17% versus baseline while satisfying the overall-action, legality, and
+sizing guardrails, so `1e-4 / 1e-5` was selected.
+
+The `1e-4` training process was interrupted after logging step 2,480 and
+resumed from its atomic step-2,250 `latest.pt`. Restored model, optimizer,
+scheduler, sampler, counters, and RNG state completed the schedule normally.
+The metrics JSONL retains the pre-resume orphan window for auditability; the
+selected checkpoint identity and replay report describe the completed resumed
+run.
+
+Then completed the dropout screen at the selected learning rate. Dropout `0`,
+`0.1`, and `0.2` selected steps 6,000, 7,750, and 7,750 at validation losses
+0.557760, 0.616898, and 0.671863. Their replay-aware postflop mapped-action
+accuracies were 0.657834, 0.650215, and 0.647897; overall accuracies were
+0.816449, 0.792810, and 0.776253. Dropout `0` reduced validation loss by 9.59%
+and improved postflop accuracy by 0.762 percentage points versus dropout
+`0.1`. Its illegal rate decreased from 0.000980 to 0.000654, while conditional
+sizing-range error changed from 0.244578 to 0.247300. It therefore advances on
+the preregistered loss rule and is the selected dropout. Dropout `0.2` did not
+advance and violated the overall-action guardrail relative to the center.
+
+Every replay evaluation covered all 9,180 validation decisions. The held-out
+test split, immutable final report, access receipt, freeze manifest, and frozen
+candidate identity were not accessed or revised. Candidate-specific configs
+and reports are under `configs/` and `reports/`; the consolidated decision
+record is `reports/hyperparameter-screen-v081/summary.md`. The next planned
+screen compares weight decay `0.01` against `0.1` with `1e-4 / 1e-5` learning
+rate and dropout `0` held fixed.
+
+## 2026-07-28 - Baseline seed-variance interpretation clarified
+
+Clarified that the seed-2027 and seed-4099 replications used exactly the same
+train and validation trajectories and the same session-grouped split
+assignments as seed 1337. The newer dataset fingerprint digest differs only
+because normal training now fingerprints train and validation files while
+excluding the sealed test files; the underlying train/validation file hashes
+are identical. No data content or model-input representation changed.
+
+The random seed controls the initial model weights, deterministic
+length-aware sampler ordering and batch composition, and the sequence of
+training dropout masks. Dropout remains disabled during validation and
+inference. The three runs therefore measure ordinary optimization variance
+rather than a data-split or representation change.
+
+Seed 4099 is the strongest validation member of the baseline family: it
+selected step 6,500 at loss 0.651631 and achieved replay-aware validation
+postflop mapped-action accuracy 0.644584 and overall mapped-action accuracy
+0.781481. This is a validation-only result, not evidence that seed 4099 is best
+on the held-out test split. The immutable seed-1337 test candidate and report
+remain unchanged.
+
+## 2026-07-28 - Dropout generalization caveat and seed policy
+
+The seed-1337 dropout screen establishes that dropout `0` is the strongest
+observed setting for the current 10.8M-parameter model, v0.8.1 session-grouped
+data partition, and selected `1e-4 / 1e-5` learning-rate schedule. It does not
+establish that zero dropout will remain optimal for larger models, other random
+seeds, different data partitions, or expanded datasets. Larger-capacity models
+can overfit differently, random initialization and batch order can alter the
+regularization tradeoff, and a changed partition or corpus can change the
+effective amount and diversity of training evidence. Treat dropout `0` as a
+provisional recipe tied to this controlled screen and re-evaluate
+regularization when model capacity or data scope changes materially.
+
+Seed 4099 was the strongest observed member of the unchanged baseline family,
+but selecting it as the sole seed for future experiments because it performed
+best would condition the experiment on favorable validation noise. That would
+make subsequent gains harder to separate from seed selection and would weaken
+paired comparisons against the existing seed-1337 screen.
+
+The forward policy is therefore to use the best validated *recipe*, not the
+best-performing random seed. Continue controlled first-pass screens at the
+preregistered seed 1337 so their center points remain paired. Any candidate
+that satisfies the advancement rule is then replicated unchanged at seeds
+2027 and 4099, and conclusions use the three paired seed results. If a new seed
+is introduced later, preregister it independently of its outcome and run the
+relevant control recipe at that same seed. The frozen held-out test split
+remains outside seed and hyperparameter selection.
+
+## 2026-07-28 - Selected-recipe capacity ladder completed
+
+At the user's direction, advanced the capacity ladder ahead of the remaining
+weight-decay screen and based it on the strongest recent recipe: peak/minimum
+learning rate `1e-4 / 1e-5`, dropout `0`, and the still-unscreened center weight
+decay `0.1`. The paired center is the completed 10.8M
+`hp-drop0-v081-seed1337` run. The 3.3M, 25.4M, and 85.3M runs changed only
+layers, heads, and embedding width relative to that center; all retained seed
+1337, complete v0.8.1 trajectories, CUDA BF16, deterministic `64 x 2`
+batching, and the 8,000-step schedule.
+
+The required 85.3M 50-step smoke completed without errors at `64 x 2`, so no
+batch adjustment was needed. The full tiny, medium, and large runs all
+completed 8,000 steps and selected checkpoints at steps 7,750, 6,500, and
+6,000 with trainer validation losses 0.628454, 0.577291, and 0.603227.
+Replay-aware validation covered all 9,180 validation decisions and did not
+access the held-out test split.
+
+Postflop mapped-action accuracy for tiny, the 10.8M center, medium, and large
+was 0.646240, 0.657834, 0.646903, and 0.653859. Overall action accuracy was
+0.791176, 0.816449, 0.811111, and 0.808932. Peak PyTorch CUDA allocation was
+0.731, 1.572, 2.807, and 6.642 GiB, while mean post-warmup throughput was
+245,316, 157,935, 97,716, and 40,298 tokens/s. The 10.8M center therefore
+outperformed both larger models while using less compute and memory. Tiny is a
+credible compression option but lost 1.159 postflop points and 2.527 overall
+points, violating the overall-accuracy guardrail.
+
+None of the three new sizes satisfies an advancement rule, so none advances to
+seeds 2027 and 4099. Retain 10.8M as the performance/memory tradeoff, do not
+run the proposed 302.5M endpoint under the current corpus, and return next to
+the preregistered weight-decay screen. Exact checkpoint identities, evaluator
+configs, reports, and the consolidated decision are under `runs/`, `configs/`,
+and `reports/capacity-screen-v081/`.
+
+## 2026-07-28 - Weight-decay screen completed and combined recipe selected
+
+Completed the preregistered seed-1337 weight-decay screen at the retained
+10.8M size with peak/minimum learning rate `1e-4 / 1e-5`, dropout `0`, CUDA
+BF16, deterministic `64 x 2` batching, and the full 8,000-step schedule. The
+new `hp-wd001-v081-seed1337` arm changed only AdamW weight decay from the
+paired center's `0.1` to `0.01`. It selected step 6,500 at trainer validation
+loss 0.562894; the weight-decay `0.1` center selected step 6,000 at 0.557760.
+
+Replay-aware validation covered all 9,180 validation decisions. Weight decay
+`0.01` versus `0.1` produced postflop mapped-action accuracy 0.657171 versus
+0.657834, overall mapped-action accuracy 0.819172 versus 0.816449, illegal
+rate 0.001089 versus 0.000654 (10 versus 6 moves), and conditional sizing
+error 0.244703 versus 0.247300. The lower-decay arm therefore lost 0.066
+percentage points on the primary metric and was 0.92% worse on validation
+loss, while slightly improving overall accuracy and conditional sizing. It
+does not satisfy either advancement rule, so weight decay `0.1` remains
+selected.
+
+The combined selected recipe is the v0.8.1 complete-trajectory data contract,
+the 10.8M six-layer/six-head/384-wide model, peak/minimum learning rate
+`1e-4 / 1e-5`, dropout `0`, weight decay `0.1`, 400-step warmup, 8,000
+optimizer steps, and an effective batch of 128 trajectories. A concrete
+one-run proposal is checked in as
+`configs/pretrain_selected_v0.8.1_seed4099.json`. Seed 4099 is used there as a
+pragmatic validation-conditioned candidate because it was the strongest
+unchanged baseline member, not because a random seed is a transferable
+hyperparameter. Scientific confirmation still requires the selected recipe
+at paired seeds and a multi-seed comparison.
+
+The held-out test split, immutable final report, access receipt, freeze
+manifest, and frozen seed-1337 candidate were not accessed, rerun, or revised.
+Exact weight-decay artifacts are under `runs/hp-wd001-v081-seed1337/`,
+`configs/evaluator_v1_wd001.json`, and `reports/evaluator-v1-wd001/`; the
+combined rationale is under `reports/selected-pretrain-v081/`.
+
+## 2026-07-28 - Pragmatic combined-recipe seed-4099 pretrain completed
+
+Ran the selected v0.8.1 combined recipe as
+`pretrain-selected-v081-seed4099`: the 10.8M six-layer, six-head, 384-wide
+model with peak/minimum learning rate `1e-4 / 1e-5`, dropout `0`, AdamW weight
+decay `0.1`, 400 warmup steps, deterministic `64 x 2` trajectory batching,
+CUDA BF16, complete trajectories, and an 8,000-step budget. The run completed
+in 361.28 seconds with 1.58 GiB peak PyTorch CUDA allocation. Full-validation
+loss selected step 7,500 at 0.570469; the final step-8,000 state had validation
+loss 0.576251.
+
+Recorded the selected checkpoint identity with SHA-256
+`259b36a67cbb14b088e2d9cff3d7c9ac5ed742bf8cc289736cd169b6db509de9`,
+then ran `pokergpt-replay-evaluator-v1` on all 9,180 validation decisions.
+Joint decision-token accuracy was 0.789869, mapped-action accuracy was
+0.815904, postflop mapped-action accuracy was 0.652534, mapped-action top-2
+accuracy was 0.981808, and the illegal-move rate was 0.000871 (8 moves).
+Conditional sizing-range error was 0.247668.
+
+Relative to the unchanged seed-4099 baseline, the combined recipe reduced
+validation loss by 12.46%, improved postflop mapped-action accuracy by 0.795
+percentage points, and improved overall mapped-action accuracy by 3.442
+points. It did not exceed the seed-1337 combined-recipe arm on validation loss
+or the primary postflop metric, confirming that the old seed ranking is not a
+transferable hyperparameter. Treat this as the intended pragmatic one-run
+candidate; a rigorous recipe claim still requires the paired seed family.
+
+Exact artifacts are under `runs/pretrain-selected-v081-seed4099/`,
+`configs/evaluator_v1_pretrain_selected_seed4099.json`,
+`reports/evaluator-v1-pretrain-selected-seed4099/`, and
+`reports/selected-pretrain-v081/`. The held-out test split, immutable final
+report, access receipt, freeze manifest, and frozen seed-1337 test candidate
+were not accessed, rerun, or revised.
+
+## 2026-07-28 - Best observed model and recipe recorded
+
+The strongest observed validation combination so far is the seed-1337 run
+`hp-drop0-v081-seed1337`. It uses the v0.8.1 Pluribus six-max
+complete-trajectory representation, a 10,785,024-parameter model with 6
+layers, 6 heads, 384-dimensional embeddings, context 320, dropout `0`, and no
+attention/MLP bias. Training uses AdamW with betas `(0.9, 0.95)`, epsilon
+`1e-8`, weight decay `0.1`, a cosine learning-rate schedule from `1e-4` to
+`1e-5`, 400 warmup steps, deterministic CUDA BF16, an effective batch of
+`64 x 2 = 128` complete trajectories, and an 8,000-step budget.
+
+Minimum validation loss selected `best.pt` at step 6,000 with loss 0.557760.
+Frozen replay-aware validation across all 9,180 decisions produced 0.657834
+postflop mapped-action accuracy, 0.816449 overall mapped-action accuracy, and
+an illegal-move rate of 0.000654 (6 moves). The exact selected checkpoint
+SHA-256 is
+`95738f3b2641b23e2d1dfcdcf0833a3286e4a58dfad06142bdbc64ebf1d20120`.
+
+This is the current best observed model/recipe combination and the reference
+center for future comparisons. It is a seed-1337 result, not proof that seed
+1337 is intrinsically superior or that the same ranking holds across seeds.
+
+## 2026-07-28 - Pluribus-named-hero-only dataset prepared
+
+Added the derived dataset identity
+`pluribus_6max_100bb_pluribus_hero_only_v1` while retaining the exact frozen
+v0.8.1 10,000-hand selection and session-grouped train/validation/test
+assignment. Preprocessing still streams one ZIP member at a time and replays
+the complete hand, but now selects exactly the source seat named `Pluribus`
+and writes no trajectory when that seat never makes a decision. Human actions
+remain public context with loss mask zero; only Pluribus decisions are
+supervised.
+
+Full preparation completed under
+`data/processed/pluribus_hero_only_v1/` with zero parse errors. Train,
+validation, and sealed test contain 8,355/987/493 trajectories,
+12,952/1,511/706 decisions, and 4,199/478/193 postflop decisions,
+respectively. The maximum complete trajectory is 223 tokens, below the
+unchanged block size of 320. Validation passed with zero errors and zero
+pairwise session-group overlap. A compact per-trajectory provenance JSONL
+proves the hero name, supervised actor names, source member, hand, seat, and
+split group against the binary counts.
+
+Sizing representatives are medians of Pluribus training targets only. The full
+pass established that Pluribus has zero `RANGE_10_TO_20` targets across all
+three splits. To avoid importing human values or inventing a fallback, that
+token remains in the unchanged 105-token vocabulary as context but is excluded
+from this dataset's decision-output set and representative map. Every other
+observed Pluribus sizing output has a training-derived representative.
+
+Checked in `configs/pluribus_hero_only_v1_seed4099.json` for the compute-matched
+first run: the selected 10.8M architecture, `1e-4 / 1e-5` cosine learning
+rate, dropout `0`, weight decay `0.1`, deterministic `64 x 2` batching, and
+8,000 steps. Seed 4099 matches the pragmatic combined-recipe candidate for a
+paired first comparison. The new run has not yet been started. Its primary
+evaluation is Pluribus-only validation; human-perspective validation is a
+later transfer diagnostic, and equally sized human-only and mixed-player
+controls remain required to separate player identity from reduced data volume.
+
+## 2026-07-28 - Pluribus-named-hero-only seed-4099 training completed
+
+Ran the compute-matched named-hero experiment
+`pluribus-hero-only-v1-seed4099` with the selected 10.8M architecture,
+peak/minimum learning rate `1e-4 / 1e-5`, dropout `0`, weight decay `0.1`,
+deterministic CUDA BF16, `64 x 2` complete-trajectory batching, and the full
+8,000-step schedule. The run completed in 341.77 seconds with 1.44 GiB peak
+PyTorch CUDA allocation and no runtime or checkpointing errors.
+
+Validation loss selected `best.pt` at step 2,000 with loss 0.807628. The final
+step-8,000 validation loss was 2.440574, while the contemporaneous training
+loss was 0.010822 and training decision accuracy was 0.995692. The
+compute-matched schedule therefore substantially overfits the smaller
+named-hero corpus; the completed schedule is retained as specified rather than
+retrospectively early-stopped.
+
+Replay-aware evaluation of `best.pt` covered all 1,511 Pluribus-only validation
+decisions. Joint token accuracy was 0.720715, mapped-action accuracy was
+0.752482, mapped-action top-2 accuracy was 0.967571, and the illegal-move rate
+was 0.003309 (5 moves). Across the 478 postflop decisions, mapped-action
+accuracy was 0.642259. Conditional sizing-range error was 0.390244.
+
+The selected checkpoint SHA-256 is
+`1e0353e89be1c058c8647297480d3e3920f121d8d71c4ca0c5ce804348f09939`;
+the dataset fingerprint is
+`edd478974e98b92bb641346df3bc7b9ef05a4e814e41c8df6fe658625e765a2d`;
+and the compact artifact bundle SHA-256 is
+`db95109893f800a0db260a8e7a93b717fb64dc96ee75e0a186c6c178232e2d5f`.
+Exact validation reports are under
+`reports/evaluator-v1-pluribus-hero-only-seed4099/`, and the consolidated
+training summary is under `reports/pluribus-hero-only-v1/`.
+
+The held-out test split was not evaluated with the model. This one run is a
+compute-matched descriptive result, not evidence separating player identity
+from data volume. Equally sized human-only and mixed-player controls remain
+required; human-perspective validation remains a transfer diagnostic.

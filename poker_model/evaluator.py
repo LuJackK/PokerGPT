@@ -153,11 +153,27 @@ def build_replay_contexts(
         raise ValueError("runtime tokenizer does not match prepared metadata")
     contexts: list[TrajectoryEvaluationContext] = []
     trajectory_index = 0
+    hero_player_name = meta.get("hero_player_name")
     for selected, decisions, error in iter_archive_hand_decisions(zip_path, rows):
         if error is not None:
             raise ValueError(f"replay failed for {selected['member']}: {error}")
         assert decisions is not None
-        for trajectory in build_hero_trajectories(decisions):
+        heroes: set[int] | None = None
+        if hero_player_name is not None:
+            matching_seats = {
+                seat
+                for seat, player_name in enumerate(decisions[0].player_names)
+                if player_name == hero_player_name
+            }
+            if len(matching_seats) != 1:
+                raise ValueError(
+                    f"expected exactly one player named {hero_player_name!r} in "
+                    f"{selected['member']}:{decisions[0].hand_key}"
+                )
+            heroes = matching_seats
+        for trajectory in build_hero_trajectories(decisions, heroes=heroes):
+            if hero_player_name is not None and trajectory.hero_name != hero_player_name:
+                raise ValueError("replay selected a trajectory for the wrong named hero")
             if trajectory_index >= len(dataset):
                 raise ValueError("replay produced more trajectories than the binary split")
             encoded = tokenizer.encode_trajectory(trajectory)

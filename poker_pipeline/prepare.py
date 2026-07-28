@@ -11,7 +11,13 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from . import ARTIFACT_FORMAT, PREPARED_OUTPUT_NAMES, __version__
+from . import (
+    ARTIFACT_FORMAT,
+    PLURIBUS_HERO_DATASET_IDENTITY,
+    PLURIBUS_HERO_PROVENANCE,
+    PREPARED_OUTPUT_NAMES,
+    __version__,
+)
 from .io_utils import read_jsonl
 from .phh import Decision, build_hero_trajectories, iter_archive_hand_decisions
 from .tokenizer import (
@@ -32,6 +38,8 @@ class PrepareOptions:
     max_member_bytes: int = 64 * 1024 * 1024
     max_members: int | None = None
     audit_samples: int = 20
+    hero_player_name: str | None = None
+    dataset_identity: str | None = None
 
 
 class SplitWriter:
@@ -109,6 +117,14 @@ def prepare_dataset(
         selection = selection[: options.max_members]
     if not selection:
         raise ValueError("Selection is empty")
+    hero_player_name = options.hero_player_name
+    if hero_player_name is not None and not hero_player_name:
+        raise ValueError("hero_player_name must be nonempty when provided")
+    dataset_identity = options.dataset_identity or (
+        PLURIBUS_HERO_DATASET_IDENTITY
+        if hero_player_name == "Pluribus"
+        else ARTIFACT_FORMAT
+    )
     invalid_contract_rows = [
         row
         for row in selection
@@ -136,6 +152,13 @@ def prepare_dataset(
     training_range_ratios: dict[str, list[Decimal]] = {
         token: [] for token in SIZING_OUTPUT_TOKENS
     }
+    provenance_path = output_dir / PLURIBUS_HERO_PROVENANCE
+    provenance_temporary = provenance_path.with_suffix(provenance_path.suffix + ".tmp")
+    provenance_handle = (
+        provenance_temporary.open("w", encoding="utf-8", newline="\n")
+        if hero_player_name is not None
+        else None
+    )
     committed = False
     try:
         for selected, decisions, error in iter_archive_hand_decisions(
@@ -156,11 +179,38 @@ def prepare_dataset(
                 errors.append({"member": selected["member"], "error": f"invalid_split:{split}"})
                 counts["invalid_split"] += 1
                 continue
-            trajectories = build_hero_trajectories(decisions)
+            if hero_player_name is None:
+                trajectories = build_hero_trajectories(decisions)
+            else:
+                player_names = decisions[0].player_names
+                matching_seats = [
+                    seat
+                    for seat, player_name in enumerate(player_names)
+                    if player_name == hero_player_name
+                ]
+                if len(matching_seats) != 1:
+                    raise ValueError(
+                        f"Expected exactly one player named {hero_player_name!r} in "
+                        f"{selected['member']}:{decisions[0].hand_key}; found "
+                        f"{len(matching_seats)}"
+                    )
+                trajectories = build_hero_trajectories(
+                    decisions, heroes={matching_seats[0]}
+                )
+                if not trajectories:
+                    counts[f"split:{split}:hero_no_decision_hands"] += 1
             counts[f"split:{split}:hands"] += 1
-            acting_players = len({decision.actor for decision in decisions})
-            counts["unknown_hero_trajectories_skipped"] += acting_players - len(trajectories)
+            if hero_player_name is None:
+                acting_players = len({decision.actor for decision in decisions})
+                counts["unknown_hero_trajectories_skipped"] += (
+                    acting_players - len(trajectories)
+                )
             for trajectory in trajectories:
+                if hero_player_name is not None and trajectory.hero_name != hero_player_name:
+                    raise ValueError(
+                        f"Selected trajectory hero is {trajectory.hero_name!r}, expected "
+                        f"{hero_player_name!r}: {trajectory.member}:{trajectory.hand_key}"
+                    )
                 encoded = tokenizer.encode_trajectory(trajectory)
                 if len(encoded.ids) > options.block_size:
                     raise ValueError(
@@ -186,23 +236,62 @@ def prepare_dataset(
                 counts[f"split:{split}:trajectories"] += 1
                 counts[f"split:{split}:tokens"] += len(encoded.ids)
                 counts[f"source:{selected.get('source_folder', 'unknown')}:trajectories"] += 1
+                decision_actor_names: list[str] = []
+                postflop_decisions = 0
                 for item in trajectory.items:
                     if not isinstance(item, Decision):
                         continue
+                    actor_name = (
+                        item.player_names[item.actor]
+                        if len(item.player_names) == item.player_count
+                        else ""
+                    )
+                    decision_actor_names.append(actor_name)
+                    if item.street != "PREFLOP":
+                        postflop_decisions += 1
                     counts[f"action:{item.target_action}"] += 1
                     decision_token = tokenizer.hero_decision_token(item)
                     counts[f"decision_token:{decision_token}"] += 1
                     if split == "train" and decision_token in training_range_ratios:
-                        training_range_ratios[decision_token].append(item.target_amount_pot)
+                        training_range_ratios[decision_token].append(
+                            item.target_amount_pot
+                        )
                     counts[f"street:{item.street}"] += 1
                     counts["supervised_decisions"] += 1
                     counts[f"split:{split}:supervised_decisions"] += 1
+                    if item.street != "PREFLOP":
+                        counts["postflop_supervised_decisions"] += 1
+                        counts[
+                            f"split:{split}:postflop_supervised_decisions"
+                        ] += 1
+                if provenance_handle is not None:
+                    provenance_handle.write(
+                        json.dumps(
+                            {
+                                "split": split,
+                                "trajectory_index": writers[split].trajectory_count - 1,
+                                "member": trajectory.member,
+                                "hand_key": trajectory.hand_key,
+                                "split_group": selected.get(
+                                    "split_group", selected["member"]
+                                ),
+                                "hero_source_seat": trajectory.hero + 1,
+                                "hero_player_name": trajectory.hero_name,
+                                "decision_count": trajectory.decision_count,
+                                "postflop_decision_count": postflop_decisions,
+                                "supervised_actor_names": decision_actor_names,
+                            },
+                            sort_keys=True,
+                        )
+                        + "\n"
+                    )
                 if len(audit) < options.audit_samples:
                     audit.append(
                         {
                             "member": selected["member"],
                             "hand_key": trajectory.hand_key,
                             "hero_source_seat": trajectory.hero + 1,
+                            "hero_player_name": trajectory.hero_name,
                             "split": split,
                             "decision_count": trajectory.decision_count,
                             "tokens": encoded.tokens,
@@ -213,11 +302,19 @@ def prepare_dataset(
                     )
         for writer in writers.values():
             writer.close(commit=True)
+        if provenance_handle is not None:
+            provenance_handle.flush()
+            os.fsync(provenance_handle.fileno())
+            provenance_handle.close()
+            provenance_temporary.replace(provenance_path)
         committed = True
     finally:
         if not committed:
             for writer in writers.values():
                 writer.close(commit=False)
+            if provenance_handle is not None and not provenance_handle.closed:
+                provenance_handle.close()
+            provenance_temporary.unlink(missing_ok=True)
 
     (output_dir / "parse_errors.jsonl").write_text(
         "".join(json.dumps(row, sort_keys=True) + "\n" for row in errors), encoding="utf-8"
@@ -226,13 +323,36 @@ def prepare_dataset(
         "".join(json.dumps(row, sort_keys=True) + "\n" for row in audit), encoding="utf-8"
     )
     fallback_representatives = default_range_representatives()
+    sizing_output_tokens = (
+        tuple(
+            token
+            for token in SIZING_OUTPUT_TOKENS
+            if training_range_ratios[token]
+        )
+        if hero_player_name is not None
+        else SIZING_OUTPUT_TOKENS
+    )
+    decision_tokens = (
+        ("ACTION_FOLD", "ACTION_PASSIVE", *sizing_output_tokens, "ACTION_ALL_IN")
+        if hero_player_name is not None
+        else DECISION_TOKENS
+    )
+    context_only_range_tokens = (
+        tuple(token for token in RANGE_TOKENS if token not in sizing_output_tokens)
+        if hero_player_name is not None
+        else CONTEXT_ONLY_RANGE_TOKENS
+    )
     range_representatives: dict[str, str] = {}
     range_representative_sources: dict[str, str] = {}
-    for token in SIZING_OUTPUT_TOKENS:
+    for token in sizing_output_tokens:
         observed = training_range_ratios[token]
         if observed:
             representative = _median_decimal(observed)
-            source = "training_split_median"
+            source = (
+                "named_hero_training_target_median"
+                if hero_player_name is not None
+                else "training_split_median"
+            )
         else:
             representative = fallback_representatives[token]
             source = "deterministic_in_bucket_fallback"
@@ -242,6 +362,14 @@ def prepare_dataset(
     meta = {
         "version": __version__,
         "format": ARTIFACT_FORMAT,
+        "dataset_identity": dataset_identity,
+        "perspective_mode": (
+            "named_hero_only" if hero_player_name is not None else "all_known_actors"
+        ),
+        "hero_player_name": hero_player_name,
+        "provenance_file": (
+            PLURIBUS_HERO_PROVENANCE if hero_player_name is not None else None
+        ),
         "vocab_size": len(tokenizer.itos),
         "stoi": tokenizer.stoi,
         "itos": tokenizer.itos,
@@ -250,11 +378,11 @@ def prepare_dataset(
         "index_dtype": "uint64_le_token_offset",
         "block_size": options.block_size,
         "pad_token_id": tokenizer.stoi["<PAD>"],
-        "decision_tokens": list(DECISION_TOKENS),
-        "decision_token_ids": [tokenizer.stoi[token] for token in DECISION_TOKENS],
+        "decision_tokens": list(decision_tokens),
+        "decision_token_ids": [tokenizer.stoi[token] for token in decision_tokens],
         "range_tokens": list(RANGE_TOKENS),
-        "sizing_output_tokens": list(SIZING_OUTPUT_TOKENS),
-        "context_only_range_tokens": list(CONTEXT_ONLY_RANGE_TOKENS),
+        "sizing_output_tokens": list(sizing_output_tokens),
+        "context_only_range_tokens": list(context_only_range_tokens),
         "position_tokens": list(POSITION_TOKENS),
         "range_representative_ratio": range_representatives,
         "range_representative_source": range_representative_sources,
@@ -269,7 +397,12 @@ def prepare_dataset(
             "amount_buckets": "shared non-overlapping RANGE_* tokens",
             "state_features": ["remaining_stack_over_pot_before_decision"],
         },
-        "privacy": "one complete trajectory per hero; opponent private cards omitted",
+        "privacy": (
+            f"one complete trajectory for named hero {hero_player_name}; "
+            "opponent private cards omitted"
+            if hero_player_name is not None
+            else "one complete trajectory per hero; opponent private cards omitted"
+        ),
         "legality": "not encoded or stored; replay validates source actions only",
         "game_contract": {
             "variant": "NT",
@@ -299,6 +432,7 @@ def prepare_dataset(
         pickle.dump(meta, handle)
     stats = {
         "selection_rows": len(selection),
+        "dataset_identity": dataset_identity,
         "counts": dict(sorted(counts.items())),
         "trajectory_length": {
             "min": min(sequence_lengths, default=0),
@@ -347,7 +481,14 @@ def prepare_dataset(
                 "bytes": (output_dir / name).stat().st_size,
                 "sha256": _sha256(output_dir / name),
             }
-            for name in PREPARED_OUTPUT_NAMES
+            for name in (
+                PREPARED_OUTPUT_NAMES
+                + (
+                    (PLURIBUS_HERO_PROVENANCE,)
+                    if hero_player_name is not None
+                    else ()
+                )
+            )
         },
     }
     (output_dir / "preprocessing_manifest.json").write_text(

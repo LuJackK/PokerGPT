@@ -78,6 +78,7 @@ class Decision:
     target_amount: Decimal = Decimal(0)
     target_amount_bb: Decimal = Decimal(0)
     target_amount_pot: Decimal = Decimal(0)
+    player_names: tuple[str, ...] = ()
 
 
 TrajectoryItem = HandEvent | Decision
@@ -91,6 +92,7 @@ class HeroTrajectory:
     player_count: int
     hero_cards: tuple[str, ...]
     items: tuple[TrajectoryItem, ...]
+    hero_name: str | None = None
 
     @property
     def decision_count(self) -> int:
@@ -102,6 +104,7 @@ class ReplayState:
     member: str
     hand_key: str
     player_count: int
+    player_names: tuple[str, ...]
     big_blind: Decimal
     starting_stacks: tuple[Decimal, ...]
     stacks: list[Decimal]
@@ -210,6 +213,17 @@ def _initial_state(member: str, hand_key: str, hand: dict[str, Any]) -> ReplaySt
     if not isinstance(stacks_value, list) or not 2 <= len(stacks_value) <= 10:
         raise HandParseError("starting_stacks must contain 2-10 players")
     count = len(stacks_value)
+    players_value = hand.get("players")
+    if players_value is None:
+        player_names: tuple[str, ...] = ()
+    elif (
+        not isinstance(players_value, list)
+        or len(players_value) != count
+        or any(not isinstance(name, str) or not name for name in players_value)
+    ):
+        raise HandParseError(f"players must be a nonempty string list of length {count}")
+    else:
+        player_names = tuple(players_value)
     starting_stacks = _numbers(hand, "starting_stacks", count)
     antes = _numbers(hand, "antes", count)
     blinds = _numbers(hand, "blinds_or_straddles", count)
@@ -237,6 +251,7 @@ def _initial_state(member: str, hand_key: str, hand: dict[str, Any]) -> ReplaySt
         member=member,
         hand_key=hand_key,
         player_count=count,
+        player_names=player_names,
         big_blind=big_blind,
         starting_stacks=tuple(starting_stacks),
         stacks=stacks,
@@ -297,6 +312,7 @@ def _decision(
         target_amount=delta,
         target_amount_bb=delta / state.big_blind,
         target_amount_pot=delta / max(pot_before, state.big_blind),
+        player_names=state.player_names,
     )
 
 
@@ -417,10 +433,14 @@ def _target_event(decision: Decision) -> HistoryAction:
     )
 
 
-def build_hero_trajectories(decisions: list[Decision]) -> list[HeroTrajectory]:
+def build_hero_trajectories(
+    decisions: list[Decision], heroes: set[int] | None = None
+) -> list[HeroTrajectory]:
     """Create one complete causal trajectory for each acting player in a hand."""
     by_hero: dict[int, list[Decision]] = {}
     for decision in decisions:
+        if heroes is not None and decision.actor not in heroes:
+            continue
         by_hero.setdefault(decision.actor, []).append(decision)
     trajectories: list[HeroTrajectory] = []
     for hero, hero_decisions in sorted(by_hero.items()):
@@ -455,6 +475,11 @@ def build_hero_trajectories(decisions: list[Decision]) -> list[HeroTrajectory]:
                 player_count=final_decision.player_count,
                 hero_cards=hero_cards,
                 items=tuple(items),
+                hero_name=(
+                    final_decision.player_names[hero]
+                    if len(final_decision.player_names) == final_decision.player_count
+                    else None
+                ),
             )
         )
     return trajectories
