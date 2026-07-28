@@ -842,3 +842,184 @@ self-consistent counterfactual branch; continuing a generated branch requires
 an engine and reactive opponent policy. The fixture is below `test/artifacts/`
 and the JSON/Markdown report is under
 `reports/novel-synthetic-trajectory-v1/`.
+
+## 2026-07-24 - Interactive six-seat play harness product plan
+
+Defined the complete target for the first counterfactual play layer in
+`docs/play_harness_plan.md`. The product is a local six-seat browser table where
+zero through six seats can be human-controlled and PokerGPT fills the remainder.
+Human actions use the same interface, bot turns run automatically, and the UI
+displays model predictions, sampled sizes, legality, repairs, and executed public
+actions.
+
+Controllers attach to physical seats while the button and six position roles
+rotate between hands. Each hand starts with six fresh 100-BB stacks, 0.5/1-BB
+blinds, no ante, and no straddle. Ending stacks are shown but never carried into
+the next hand.
+
+The engine is authoritative. Every PokerGPT seat maintains a separate private
+v0.8.1 trajectory with that seat rotated to `PLAYER_1`; opponent hole cards are
+never included. Inference appends the current observation to a temporary prefix.
+After legality checking and execution, the acting bot commits the token for the
+action that actually occurred, not an illegal raw prediction that was repaired.
+Raw predictions remain separately recorded for honest legality telemetry.
+
+Interactive sizing intentionally differs from the evaluator's deterministic
+training-derived representative. When the model selects a `RANGE_*` token, play
+samples a reproducible uniform integer chip contribution from the exact
+open-lower/closed-upper pot-relative interval. The raw sample is checked without
+masking the model. If needed, execution first samples from the intersection of
+the predicted interval and legal size range, then uses a visible deterministic
+repair only when no legal amount exists inside the interval.
+
+The default model decision rule matches the frozen evaluator's argmax over the
+fixed decision tokens. Random range sizing is a separate operation and does not
+imply sampled action-token selection. The first vertical slice is one human
+against five PokerGPT seats on a seeded complete hand, followed by stack reset
+and button rotation.
+
+## 2026-07-24 - Play harness authoritative backend foundation
+
+Implemented the backend-first engine slice under `poker_play/` without adding UI
+or modifying the frozen evaluator. PokerKit 0.7.4 is pinned behind a narrow
+six-max adapter. Physical seats remain stable while per-hand PokerKit indexes
+map to small blind, big blind, UTG, hijack, cutoff, and button. The adapter owns
+seeded dealing, legal action and size bounds, integer-chip execution, board
+progression, showdown or fold settlement, canonical events, and public state
+snapshots.
+
+Added a serialized multi-hand session boundary with stale-command rejection.
+Completed hands rotate the button unless configured as fixed, derive a fresh
+deterministic deal seed, and create a new engine with six independent 100-BB
+starting stacks. The opening snapshot already includes automatic blind posts,
+so each seat's visible stack plus current bet equals 10,000 chips.
+
+Ten focused tests cover position mapping, preflop and postflop order,
+deterministic cards, legality mirroring, invalid and out-of-turn rejection,
+all-in telemetry, complete showdown settlement, chip conservation, stale
+commands, reset, and rotation. An additional 200 seeded scripted hands completed
+with exact 60,000-chip conservation and zero residual pot.
+
+## 2026-07-25 - Local play-harness API and table UI
+
+Implemented the local browser surface and its FastAPI boundary. The setup view
+supports zero through six human seats, explicit per-seat controller overrides,
+session seed, opening button, and fixed or rotating button configuration. The
+table renders all six physical seats, positions and blind markers, current
+actor, stacks, bets, board, pot, public action feed, human controls, bot
+telemetry, awards, transcript download, and the independent next-hand reset.
+
+The API remains the privacy and rules boundary. Human actions are revalidated by
+the authoritative engine and carry the expected event sequence. Pass-and-play
+requires explicit handoff confirmation before revealing only the current human
+actor's cards; all other private cards remain hidden. Public transcripts omit
+private deal events and expose cards only for non-folded seats at a completed
+showdown. Preserved dealt cards were added to the engine adapter because
+PokerKit may clear its internal hole-card collections during automated
+showdown settlement.
+
+Live trajectory construction and checkpoint inference are still intentionally
+pending. Until that backend slice exists, automatic seats use a deterministic
+check/call policy and every API/UI telemetry record labels it
+`TEMPORARY_PASSIVE_POLICY` with `PENDING_LIVE_INFERENCE`; the interface never
+presents those actions as PokerGPT predictions. Fifteen focused engine,
+position, API, privacy, bot-only completion, transcript, and hand-reset tests
+pass.
+
+## 2026-07-25 - Play harness changed to a native single-process application
+
+Replaced the FastAPI, WebSocket, browser, and static-asset implementation with a
+native Tkinter desktop interface after clarifying that the harness must be a
+lightweight locally runnable program rather than a local web service. The
+launcher now creates one operating-system window in one Python process and
+requires no port, browser, network connection, or UI framework dependency.
+`requirements-play.txt` is back to PokerKit alone because Tkinter ships with the
+Windows Python installation.
+
+Extracted the controller, privacy, automatic-turn, snapshot, and transcript
+behavior into a framework-free `PlayHarness`. The desktop surface retains setup,
+explicit seat assignment, pass-and-play card reveals, six-seat table rendering,
+legal human controls and exact sizing bounds, public action feed, temporary bot
+telemetry, showdown results, transcript export, stack reset, and button
+rotation. The superseded web API, static HTML/CSS/JavaScript, and FastAPI tests
+were removed rather than kept as an unused alternate architecture.
+
+## 2026-07-25 - Pretrained-model play integration plan
+
+Added `docs/play_harness_model_integration_plan.md` as the implementation-ready
+path from the temporary passive controller to the immutable v0.8.1 seed-1337
+checkpoint. The plan separates artifact-checked model loading, exact private
+live trajectories, reproducible integer range sizing, legality repair,
+model-backed controllers, responsive desktop integration, and deterministic
+transcripts into independently gated phases.
+
+The local checkpoint and v0.8.1 bundle match the frozen candidate hashes. The
+loose `data/processed/meta.pkl` is still the legacy v0.8.0 metadata, so live
+inference must stream the small matching `meta.pkl` member directly from the
+v0.8.1 bundle rather than relying on that directory. The plan also treats every
+file in the evaluator freeze manifest as immutable, uses only train/validation
+hands for offline/live token-equivalence proofs, and forbids a silent fallback
+to scripted actions after model load or inference failure.
+
+## 2026-07-25 - Pretrained model connected to native play
+
+Implemented the six-phase model-play integration below `poker_play/` without
+editing the frozen evaluator stack or rerunning held-out evaluation. The runtime
+hashes the v0.8.1 bundle and seed-1337 best checkpoint before use, streams the
+root `meta.pkl` directly from the compact bundle, validates the full candidate
+identity, selects CUDA BF16 only when supported and otherwise CPU FP32, builds
+the frozen GPT architecture, and shares one evaluated model instance across all
+automatic seats. Its prediction path softmaxes only the fixed 13 decision-token
+logits at the final prefix position and uses their direct argmax.
+
+Each bot now owns a private `LiveTrajectory` starting with only BOS and its
+position. Accepted public actions and board reveals are routed to every other
+perspective, while the acting bot commits its temporary observation followed by
+the token for the action PokerKit actually accepted. Exact Decimal bucketing,
+the 320-token no-truncation boundary, stable physical-seat mapping, omitted
+opponent cards, and all-in/passive target compression match the v0.8.1
+tokenizer. A bounded opt-in proof streamed one train and one validation member
+from the 20 GB source archive and matched the frozen tokenizer token-for-token
+and ID-for-ID without extraction or held-out-test access.
+
+Added reproducible open-lower/closed-upper integer-chip range sampling with
+stable raw and legal-intersection seeds. The repair adapter preserves the raw
+distribution and sample, delegates bounds to PokerKit, visibly resamples legal
+intersections, uses explicit nearest-size or passive fallbacks when necessary,
+and records the executed command and committed hero token separately. Model
+load or inference errors stop bot advancement; there is no passive fallback in
+the production path.
+
+The Tkinter application now performs model loading and all automatic
+transitions on one background worker thread and communicates through a queue
+polled by `root.after`. It shows loading and thinking states, disables the table
+during pending transitions, and renders all 13 probabilities plus sizing,
+legality, execution, and repair telemetry. Model-backed transcript v2 records
+artifact identities, runtime configuration, sizing seeds, complete raw and
+executed decisions, canonical public events, and awards; deterministic public
+replay verifies those commands and awards.
+
+The normal suite passes 77 tests with three environment-specific skips; enabling
+the real-checkpoint and bounded-archive gates yields 79 passes with only the
+unavailable CUDA-specific path skipped. A real CPU zero-human hand
+settled with 60,000 conserved chips and zero pot, and 100 consecutive seeded
+real-model hands completed with 708 decisions, a maximum observed live prefix
+of 149 tokens, exact conservation, and the same shared model object throughout.
+
+## 2026-07-26 - Ablation and model-scaling program preregistered
+
+Added `docs/ablation_program.md` and `experiments/ablation_registry.csv` to turn
+the post-baseline work into a validation-only, staged experiment program. The
+unchanged seed-2027 and seed-4099 replications remain first so later differences
+can be compared with natural seed variance. Hyperparameter screening keeps
+learning rate, dropout, and weight decay as separate families.
+
+The controlled capacity ladder holds data, sampler, effective batch, schedule,
+and optimizer recipe fixed while testing 3.3M, 10.8M, 25.4M, and 85.3M parameter
+models. The 85.3M 12-layer, 768-wide model is the current large endpoint and
+must pass a bounded memory/throughput smoke before its full run. A roughly
+302.5M candidate is deferred unless the 85.3M result shows continued validation
+scaling without severe overfitting. The primary scientific outcome is
+replay-aware validation postflop mapped-action accuracy with preregistered
+overall-action, legality, and sizing guardrails. The frozen seed-1337 test
+evaluation remains untouched.

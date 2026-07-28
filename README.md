@@ -72,6 +72,48 @@ implementation.
 Install the model/notebook dependencies with `pip install -r requirements-model.txt`,
 then open `notebooks/01_model_architecture.ipynb`.
 
+## Local play harness
+
+The play harness is a lightweight native desktop program backed by the
+authoritative PokerKit engine and the pinned PokerGPT v0.8.1 seed-1337
+checkpoint. It runs as one local Python process: no web server, browser,
+account, or network connection is involved. Install PokerKit and PyTorch, then
+launch it with:
+
+```powershell
+pip install -r requirements-play.txt
+python play_poker.py
+```
+
+On Windows, `play_poker.bat` can be double-clicked after the one-time dependency
+installation.
+
+The desktop table supports explicit human/bot seat assignment, pass-and-play
+privacy, legal human controls, public action history, showdown results,
+versioned transcript export, independent 100-BB hand resets, and button
+rotation. Every automatic seat has an isolated private v0.8.1 trajectory while
+all seats share one validated model instance. Model loading and automatic turns
+run on a background worker so Tkinter remains responsive. The decision
+inspector shows the complete unmasked 13-token distribution, direct argmax,
+deterministic interval sample, raw legality, executed engine action, and any
+visible repair.
+
+The loader hashes both pinned artifacts before use and streams only `meta.pkl`
+from `artifacts/pokergpt-pluribus-v0.8.1.zip`; it does not extract that bundle
+or the raw hand-history archive. Missing PyTorch, corrupt artifacts, context
+overflow, and inference failures stop automatic play with an explicit error.
+
+Run the normal play tests, the bounded train/validation archive equivalence
+gate, and the real-checkpoint smoke with:
+
+```powershell
+python -m pytest test -q
+$env:POKERGPT_ARCHIVE_EQUIVALENCE = "1"
+python -m pytest test/test_play_trajectory.py -q
+$env:POKERGPT_REAL_MODEL_SMOKE = "1"
+python -m pytest test/test_play_model_runtime.py -q
+```
+
 ## Training
 
 The trainer requires version 0.8.1 artifacts with isolated train, validation,

@@ -1,0 +1,9 @@
+pokerkit==0.7.4
+torch>=2.1
+
+# CPU-only install (Windows/Linux):
+#   python -m pip install -r requirements-play.txt
+#
+# RTX A4000 CUDA install: install the matching CUDA wheel from PyTorch's
+# official wheel index first, then install this file. Example wheel-index
+# commands are maintained at https://pytorch.org/get-started/locally/.
