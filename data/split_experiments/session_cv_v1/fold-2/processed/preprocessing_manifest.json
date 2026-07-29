@@ -1,0 +1,69 @@
+{
+  "archive": "C:\\Users\\admactual\\Downloads\\poker-hand-histories.zip",
+  "archive_bytes": 20289230983,
+  "options": {
+    "audit_samples": 20,
+    "block_size": 320,
+    "dataset_identity": null,
+    "hero_player_name": null,
+    "max_member_bytes": 67108864,
+    "max_members": null
+  },
+  "outputs": {
+    "audit_samples.jsonl": {
+      "bytes": 19956,
+      "sha256": "f9f1dcfb4e111d8a25cbdd21579e1df75257060733b0d148961d4637886bd8c1"
+    },
+    "meta.pkl": {
+      "bytes": 4305,
+      "sha256": "5a5d9256038b26188cecbf3b30f30115d67a1eae8d95caed9bc94898f3e99552"
+    },
+    "parse_errors.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stats.json": {
+      "bytes": 12957,
+      "sha256": "39f498ef9dc00c85da8e9fa4ae955772865732f664e18ffc8af1584d63edfe6b"
+    },
+    "test.bin": {
+      "bytes": 301606,
+      "sha256": "403c638bdc154feed400f113d407843a7d15938341d61e87d22fdc8552c2204c"
+    },
+    "test.idx": {
+      "bytes": 23568,
+      "sha256": "c5113f31a2972c11fc519d4aa52331b9291b3dc507051a09df1929d87b6accc8"
+    },
+    "test_loss_mask.bin": {
+      "bytes": 150803,
+      "sha256": "672db74921ea41f2beeb0f6f54ca61e32850312a7e81da214bf1f127e47f05f5"
+    },
+    "train.bin": {
+      "bytes": 4730834,
+      "sha256": "7473d8f4b08d12b7999bca71c76325bb73fa71bd632415750836e6daadd708af"
+    },
+    "train.idx": {
+      "bytes": 358672,
+      "sha256": "237d23eba0a52e566c3b98e7b3b84f145ac67427b0ad2855311f34340c7145ae"
+    },
+    "train_loss_mask.bin": {
+      "bytes": 2365417,
+      "sha256": "0a83ba0ccef97f5b16e9984a138aa9409034991abcafe305d3dbbb95910df155"
+    },
+    "val.bin": {
+      "bytes": 1184732,
+      "sha256": "e8ff76c57be7844aba32dc3339f53887c40986d0f5a2b0f389eac835ed1aae35"
+    },
+    "val.idx": {
+      "bytes": 89296,
+      "sha256": "18fc58d3e999d8b3610f7d675e60fcee67947de15bd311b7ee26d6c6ea91f4e3"
+    },
+    "val_loss_mask.bin": {
+      "bytes": 592366,
+      "sha256": "7172c38b280b90f3b33363bad78e74ee7933977f4f0f03063305e85e3d960280"
+    }
+  },
+  "pipeline_version": "0.8.1",
+  "selection": "C:\\Users\\admactual\\PokerGPT\\data\\split_experiments\\session_cv_v1\\fold-2\\selection.jsonl",
+  "selection_sha256": "dc14163fca25acce0f4dc1d0b1e4a2b5ea3c74f99da6ca6ba6ce95ab5f7f2908"
+}

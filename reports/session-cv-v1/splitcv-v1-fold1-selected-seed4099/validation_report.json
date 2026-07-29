@@ -1,0 +1,406 @@
+{
+  "archive": {
+    "bytes": 20289230983,
+    "mode": "streamed selected members only; never extracted",
+    "path": "C:/Users/admactual/Downloads/poker-hand-histories.zip"
+  },
+  "candidate": {
+    "artifact_bundle_note": "Validation-only split experiment; identity is the fold preprocessing manifest rather than a release bundle.",
+    "artifact_bundle_sha256": "e6793bec30c5049b3167424244d2b4d2b3ab81392b58e70996360b5c2caf7781",
+    "checkpoint_sha256": "91d2b8bea958a00f9d3bc5a17a1a05da130459d11391130607eaf1af611357fb",
+    "configuration_sha256": "4e46b3a7ecbcf1e3869f8b3045f6fdcdeeba58ef4dda9689883a673375283fcd",
+    "dataset_fingerprint": "4bddd990ce864270b35a799954bdd6e19ce097593f8cd776c00ec6dc09346422",
+    "optimizer_step": 6750,
+    "run_id": "splitcv-v1-fold1-selected-seed4099",
+    "seed": 4099
+  },
+  "checkpoint": {
+    "bytes": 129484726,
+    "path": "C:/Users/admactual/PokerGPT/runs/splitcv-v1-fold1-selected-seed4099/best.pt",
+    "sha256": "91d2b8bea958a00f9d3bc5a17a1a05da130459d11391130607eaf1af611357fb"
+  },
+  "complete_split": true,
+  "created_utc": "2026-07-29T00:00:43.658693+00:00",
+  "dataset_files": {
+    "meta.pkl": {
+      "bytes": 4326,
+      "path": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/processed/meta.pkl",
+      "sha256": "dc8823520b168de8c4927445a1cfb7fb01cba33f9618c30c1da7596df526e0c3"
+    },
+    "val.bin": {
+      "bytes": 1172748,
+      "path": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/processed/val.bin",
+      "sha256": "5ecd25c3efe20990aa8a101105586e9f864311f23ec35a2c8ded44c0ae25b55b"
+    },
+    "val.idx": {
+      "bytes": 89288,
+      "path": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/processed/val.idx",
+      "sha256": "75d0c95efd2f03fe810af7bc2c6183b63a890b31c526b10286e1e8eeee87716b"
+    },
+    "val_loss_mask.bin": {
+      "bytes": 586374,
+      "path": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/processed/val_loss_mask.bin",
+      "sha256": "9b8a11057ad163378064e2a3dc595329d04e0399f7edc299e978d01889c1d986"
+    }
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "NVIDIA RTX A4000",
+    "precision": "bf16",
+    "python": "3.12.13",
+    "pytorch": "2.6.0+cu124"
+  },
+  "evaluator_configuration_sha256": "2fe6e800d54c2be45ad4121178bca1b63de18a80ded0e60fddda906f753157b7",
+  "evaluator_id": "pokergpt-replay-evaluator-v1-session-cv-validation",
+  "metric_definitions": {
+    "illegal_move": "raw argmax token is not executable without clamping, including minimum-size, all-in under-raise, and action-reopening semantics",
+    "joint_decision_token": "argmax/top-k after softmax over the fixed decision-token vocabulary",
+    "mapped_action": "the same raw token mapped to FOLD/CHECK/CALL/BET/RAISE from exact replay state; top-k sums token probabilities by mapped action",
+    "sizing_range_error_conditional": "non-exact decision token only where the raw prediction maps to the correct aggressive five-way action",
+    "sizing_range_error_overall": "non-exact decision token among every ground-truth aggressive decision; non-aggressive predictions count as errors"
+  },
+  "metrics": {
+    "action_confusion_matrix": {
+      "BET": {
+        "BET": 111,
+        "CALL": 0,
+        "CHECK": 1210,
+        "FOLD": 3,
+        "RAISE": 0
+      },
+      "CALL": {
+        "BET": 0,
+        "CALL": 832,
+        "CHECK": 0,
+        "FOLD": 822,
+        "RAISE": 184
+      },
+      "CHECK": {
+        "BET": 56,
+        "CALL": 0,
+        "CHECK": 2755,
+        "FOLD": 8,
+        "RAISE": 14
+      },
+      "FOLD": {
+        "BET": 0,
+        "CALL": 284,
+        "CHECK": 0,
+        "FOLD": 8743,
+        "RAISE": 120
+      },
+      "RAISE": {
+        "BET": 0,
+        "CALL": 139,
+        "CHECK": 36,
+        "FOLD": 448,
+        "RAISE": 1530
+      }
+    },
+    "decision_cross_entropy": 0.5891528440674484,
+    "decision_token_confusion_matrix": {
+      "ACTION_ALL_IN": {
+        "ACTION_ALL_IN": 10,
+        "ACTION_FOLD": 23,
+        "ACTION_PASSIVE": 29,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 1,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "ACTION_FOLD": {
+        "ACTION_ALL_IN": 2,
+        "ACTION_FOLD": 8743,
+        "ACTION_PASSIVE": 284,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 25,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 86,
+        "RANGE_2_TO_3": 7,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "ACTION_PASSIVE": {
+        "ACTION_ALL_IN": 19,
+        "ACTION_FOLD": 830,
+        "ACTION_PASSIVE": 3587,
+        "RANGE_0.25_TO_0.5": 43,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 1,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 119,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 16,
+        "RANGE_2_TO_3": 56,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.25_TO_0.5": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 545,
+        "RANGE_0.25_TO_0.5": 72,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 2,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.5_TO_0.75": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 3,
+        "ACTION_PASSIVE": 327,
+        "RANGE_0.25_TO_0.5": 8,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 1,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.75_TO_1": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 21,
+        "ACTION_PASSIVE": 173,
+        "RANGE_0.25_TO_0.5": 5,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 1,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 6,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 10,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0_TO_0.25": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 56,
+        "RANGE_0.25_TO_0.5": 11,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_1.5_TO_2": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 150,
+        "ACTION_PASSIVE": 77,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 163,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 213,
+        "RANGE_2_TO_3": 18,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_10_TO_20": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 0,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_1_TO_1.5": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 222,
+        "ACTION_PASSIVE": 124,
+        "RANGE_0.25_TO_0.5": 2,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 4,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 84,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 877,
+        "RANGE_2_TO_3": 2,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_2_TO_3": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 27,
+        "ACTION_PASSIVE": 51,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 21,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 1,
+        "RANGE_2_TO_3": 112,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_3_TO_5": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 5,
+        "ACTION_PASSIVE": 3,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 13,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_5_TO_10": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 0,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      }
+    },
+    "decision_top_k": 3,
+    "decisions": 17295,
+    "illegal_move_breakdown": {
+      "by_predicted_token": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 11,
+        "RANGE_0.25_TO_0.5": 2
+      },
+      "by_reason": {
+        "FOLD is unavailable": 11,
+        "RAISE is unavailable": 1,
+        "bet is below the minimum and is not an all-in": 2
+      }
+    },
+    "illegal_move_rate": 0.0008094825093957792,
+    "illegal_moves": 14,
+    "joint_decision_token_accuracy": 0.7843307314252674,
+    "joint_decision_token_top_k_accuracy": 0.9690083839259902,
+    "mapped_action_accuracy": 0.807805724197745,
+    "mapped_action_top_k": 2,
+    "mapped_action_top_k_accuracy": 0.9805145995952588,
+    "per_street": {
+      "FLOP": {
+        "decisions": 2628,
+        "illegal_move_rate": 0.00076103500761035,
+        "illegal_moves": 2,
+        "joint_decision_token_accuracy": 0.6754185692541856,
+        "joint_decision_token_top_k_accuracy": 0.954337899543379,
+        "mapped_action_accuracy": 0.6856925418569254,
+        "mapped_action_top_k_accuracy": 0.9786910197869102,
+        "sizing": {
+          "aggressive_action_correct_decisions": 99,
+          "ground_truth_aggressive_decisions": 635,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.2727272727272727,
+          "range_error_rate_overall": 0.8866141732283465,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.05087435663176985,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.151332887247406
+        }
+      },
+      "PREFLOP": {
+        "decisions": 11689,
+        "illegal_move_rate": 0.0,
+        "illegal_moves": 0,
+        "joint_decision_token_accuracy": 0.8523398066558303,
+        "joint_decision_token_top_k_accuracy": 0.9894772863375824,
+        "mapped_action_accuracy": 0.8843357002309864,
+        "mapped_action_top_k_accuracy": 0.9831465480366156,
+        "sizing": {
+          "aggressive_action_correct_decisions": 1529,
+          "ground_truth_aggressive_decisions": 2033,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.2446043165467626,
+          "range_error_rate_overall": 0.4318740777176586,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.042670190795574145,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.1343178270592911
+        }
+      },
+      "RIVER": {
+        "decisions": 1202,
+        "illegal_move_rate": 0.008319467554076539,
+        "illegal_moves": 10,
+        "joint_decision_token_accuracy": 0.5823627287853578,
+        "joint_decision_token_top_k_accuracy": 0.8835274542429284,
+        "mapped_action_accuracy": 0.5840266222961731,
+        "mapped_action_top_k_accuracy": 0.9642262895174709,
+        "sizing": {
+          "aggressive_action_correct_decisions": 9,
+          "ground_truth_aggressive_decisions": 350,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.2222222222222222,
+          "range_error_rate_overall": 0.98,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.18795941311366782,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.18795941311366782
+        }
+      },
+      "TURN": {
+        "decisions": 1776,
+        "illegal_move_rate": 0.0011261261261261261,
+        "illegal_moves": 2,
+        "joint_decision_token_accuracy": 0.6345720720720721,
+        "joint_decision_token_top_k_accuracy": 0.9138513513513513,
+        "mapped_action_accuracy": 0.6362612612612613,
+        "mapped_action_top_k_accuracy": 0.9769144144144144,
+        "sizing": {
+          "aggressive_action_correct_decisions": 4,
+          "ground_truth_aggressive_decisions": 459,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.75,
+          "range_error_rate_overall": 0.9978213507625272,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.14917860640267366,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.27005772728179456
+        }
+      }
+    },
+    "sizing": {
+      "aggressive_action_correct_decisions": 1641,
+      "ground_truth_aggressive_decisions": 3477,
+      "range_error_rate_conditional_on_aggressive_action_correct": 0.2474101157830591,
+      "range_error_rate_overall": 0.644808743169399,
+      "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.04422159181999499,
+      "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.13596939612327816
+    }
+  },
+  "prediction_policy": "decision_token_argmax",
+  "report_format_version": 1,
+  "selection": {
+    "bytes": 5019597,
+    "path": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/selection.jsonl",
+    "sha256": "bce58592fc4c5dc1357838d623a506bdc677cf42bf716079aaa3ecd1d73bcb4e"
+  },
+  "split": "val"
+}

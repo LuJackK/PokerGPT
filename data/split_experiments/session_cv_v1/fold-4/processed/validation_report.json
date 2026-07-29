@@ -1,0 +1,37 @@
+{
+  "errors": [],
+  "split_group_overlap": {
+    "train-test": 0,
+    "train-val": 0,
+    "val-test": 0
+  },
+  "split_groups": {
+    "test": 4,
+    "train": 70,
+    "val": 18
+  },
+  "splits": {
+    "test": {
+      "max_sequence": 255,
+      "min_sequence": 28,
+      "supervised_tokens": 4414,
+      "tokens": 150803,
+      "trajectories": 2946
+    },
+    "train": {
+      "max_sequence": 250,
+      "min_sequence": 28,
+      "supervised_tokens": 69263,
+      "tokens": 2354882,
+      "trajectories": 44713
+    },
+    "val": {
+      "max_sequence": 229,
+      "min_sequence": 28,
+      "supervised_tokens": 17679,
+      "tokens": 602901,
+      "trajectories": 11283
+    }
+  },
+  "valid": true
+}

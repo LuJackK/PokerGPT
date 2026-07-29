@@ -1,0 +1,40 @@
+{
+  "fold": 2,
+  "hands": {
+    "test": 500,
+    "train": 7609,
+    "val": 1891
+  },
+  "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-2/selection.jsonl",
+  "selection_sha256": "dc14163fca25acce0f4dc1d0b1e4a2b5ea3c74f99da6ca6ba6ce95ab5f7f2908",
+  "session_groups": {
+    "test": 4,
+    "train": 71,
+    "val": 17
+  },
+  "split_group_overlap": {
+    "train-test": 0,
+    "train-val": 0,
+    "val-test": 0
+  },
+  "validation_groups": [
+    "data/pluribus/103",
+    "data/pluribus/113",
+    "data/pluribus/114b",
+    "data/pluribus/34",
+    "data/pluribus/40b",
+    "data/pluribus/42b",
+    "data/pluribus/43b",
+    "data/pluribus/44",
+    "data/pluribus/45b",
+    "data/pluribus/52b",
+    "data/pluribus/60",
+    "data/pluribus/64",
+    "data/pluribus/71",
+    "data/pluribus/73",
+    "data/pluribus/77",
+    "data/pluribus/86",
+    "data/pluribus/99"
+  ],
+  "validation_groups_sha256": "1ccc6e10833d2d69f41b7fcff4a6db05374b3c9286c5b959f27f5547bded4d37"
+}

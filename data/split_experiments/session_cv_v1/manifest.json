@@ -1,0 +1,234 @@
+{
+  "allocation": "largest session first; assign to the fold with the fewest hands, then fewest groups; stable SHA-256 tie breaks",
+  "experiment_id": "pokergpt-v081-session-cv-v1",
+  "fold_count": 5,
+  "folds": [
+    {
+      "fold": 1,
+      "hands": {
+        "test": 500,
+        "train": 7607,
+        "val": 1893
+      },
+      "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-1/selection.jsonl",
+      "selection_sha256": "bce58592fc4c5dc1357838d623a506bdc677cf42bf716079aaa3ecd1d73bcb4e",
+      "session_groups": {
+        "test": 4,
+        "train": 70,
+        "val": 18
+      },
+      "split_group_overlap": {
+        "train-test": 0,
+        "train-val": 0,
+        "val-test": 0
+      },
+      "validation_groups": [
+        "data/pluribus/100",
+        "data/pluribus/101b",
+        "data/pluribus/102",
+        "data/pluribus/102b",
+        "data/pluribus/103b",
+        "data/pluribus/110",
+        "data/pluribus/115",
+        "data/pluribus/50b",
+        "data/pluribus/53",
+        "data/pluribus/62",
+        "data/pluribus/78",
+        "data/pluribus/84",
+        "data/pluribus/85",
+        "data/pluribus/88",
+        "data/pluribus/91",
+        "data/pluribus/94b",
+        "data/pluribus/97",
+        "data/pluribus/97b"
+      ],
+      "validation_groups_sha256": "3ea4f380db1cc93d05be0482f0ff511c4da1f48b63857167010756cee1123cd1"
+    },
+    {
+      "fold": 2,
+      "hands": {
+        "test": 500,
+        "train": 7609,
+        "val": 1891
+      },
+      "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-2/selection.jsonl",
+      "selection_sha256": "dc14163fca25acce0f4dc1d0b1e4a2b5ea3c74f99da6ca6ba6ce95ab5f7f2908",
+      "session_groups": {
+        "test": 4,
+        "train": 71,
+        "val": 17
+      },
+      "split_group_overlap": {
+        "train-test": 0,
+        "train-val": 0,
+        "val-test": 0
+      },
+      "validation_groups": [
+        "data/pluribus/103",
+        "data/pluribus/113",
+        "data/pluribus/114b",
+        "data/pluribus/34",
+        "data/pluribus/40b",
+        "data/pluribus/42b",
+        "data/pluribus/43b",
+        "data/pluribus/44",
+        "data/pluribus/45b",
+        "data/pluribus/52b",
+        "data/pluribus/60",
+        "data/pluribus/64",
+        "data/pluribus/71",
+        "data/pluribus/73",
+        "data/pluribus/77",
+        "data/pluribus/86",
+        "data/pluribus/99"
+      ],
+      "validation_groups_sha256": "1ccc6e10833d2d69f41b7fcff4a6db05374b3c9286c5b959f27f5547bded4d37"
+    },
+    {
+      "fold": 3,
+      "hands": {
+        "test": 500,
+        "train": 7608,
+        "val": 1892
+      },
+      "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-3/selection.jsonl",
+      "selection_sha256": "a7fb7a2577dd6e8417564a891a064bb31e1d297da5d37e5c9f41aa7e5efae88b",
+      "session_groups": {
+        "test": 4,
+        "train": 71,
+        "val": 17
+      },
+      "split_group_overlap": {
+        "train-test": 0,
+        "train-val": 0,
+        "val-test": 0
+      },
+      "validation_groups": [
+        "data/pluribus/100b",
+        "data/pluribus/101",
+        "data/pluribus/105",
+        "data/pluribus/106",
+        "data/pluribus/107",
+        "data/pluribus/111",
+        "data/pluribus/40",
+        "data/pluribus/43",
+        "data/pluribus/52",
+        "data/pluribus/53b",
+        "data/pluribus/61",
+        "data/pluribus/70",
+        "data/pluribus/77b",
+        "data/pluribus/90",
+        "data/pluribus/93",
+        "data/pluribus/95",
+        "data/pluribus/96b"
+      ],
+      "validation_groups_sha256": "742c1a82b8b68ba128a51221fefcfd340b070233fcfdb57b91717418524c82d1"
+    },
+    {
+      "fold": 4,
+      "hands": {
+        "test": 500,
+        "train": 7588,
+        "val": 1912
+      },
+      "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-4/selection.jsonl",
+      "selection_sha256": "4d44e22321dfd64074f3cda5bb10db7dcdb26c26b3bd414d34704689ad3675a4",
+      "session_groups": {
+        "test": 4,
+        "train": 70,
+        "val": 18
+      },
+      "split_group_overlap": {
+        "train-test": 0,
+        "train-val": 0,
+        "val-test": 0
+      },
+      "validation_groups": [
+        "data/pluribus/109",
+        "data/pluribus/111b",
+        "data/pluribus/113b",
+        "data/pluribus/116",
+        "data/pluribus/117",
+        "data/pluribus/31",
+        "data/pluribus/35",
+        "data/pluribus/41",
+        "data/pluribus/41b",
+        "data/pluribus/45",
+        "data/pluribus/51",
+        "data/pluribus/51b",
+        "data/pluribus/63",
+        "data/pluribus/74",
+        "data/pluribus/75b",
+        "data/pluribus/76",
+        "data/pluribus/83",
+        "data/pluribus/94"
+      ],
+      "validation_groups_sha256": "66d540ea4d84ffbce0f64ef40276aac133aa087bb6512c0cdddc62d48744afda"
+    },
+    {
+      "fold": 5,
+      "hands": {
+        "test": 500,
+        "train": 7588,
+        "val": 1912
+      },
+      "selection": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/fold-5/selection.jsonl",
+      "selection_sha256": "554ccc4198eec088e32b35a5df6c99ceaed4231cbb927d50a0bf544a766d7020",
+      "session_groups": {
+        "test": 4,
+        "train": 70,
+        "val": 18
+      },
+      "split_group_overlap": {
+        "train-test": 0,
+        "train-val": 0,
+        "val-test": 0
+      },
+      "validation_groups": [
+        "data/pluribus/104",
+        "data/pluribus/108",
+        "data/pluribus/112",
+        "data/pluribus/112b",
+        "data/pluribus/114",
+        "data/pluribus/32",
+        "data/pluribus/33",
+        "data/pluribus/42",
+        "data/pluribus/50",
+        "data/pluribus/65",
+        "data/pluribus/72",
+        "data/pluribus/75",
+        "data/pluribus/76b",
+        "data/pluribus/87",
+        "data/pluribus/92",
+        "data/pluribus/95b",
+        "data/pluribus/96",
+        "data/pluribus/98"
+      ],
+      "validation_groups_sha256": "5635f59a2b0797d7bb6e560b8787c1509693277d85d030683873868b3a2191b1"
+    }
+  ],
+  "format_version": 1,
+  "input_selection": "C:/Users/admactual/PokerGPT/data/selected_nt_6max_v0.8.1.jsonl",
+  "input_selection_sha256": "e025d471aaa1c1ddea741dd9b6ee0b9dc92ef0bac52683b8e9b1aad7b445e797",
+  "locked_hands": 500,
+  "locked_members_sha256": "1011385246c5da88f9e04460ee19a3e6278941a4b6bc5ed952a13d49cd6f1cdb",
+  "locked_session_groups": [
+    "data/pluribus/118",
+    "data/pluribus/30",
+    "data/pluribus/44b",
+    "data/pluribus/89"
+  ],
+  "locked_session_groups_sha256": "69a84ef90e444e56ddf48a25578bffbcf55c1e7995f4547df079776f5de330bc",
+  "locked_split": "test",
+  "pool_hands": 9500,
+  "pool_session_groups": 88,
+  "pool_splits": [
+    "train",
+    "val"
+  ],
+  "protocol": "session_grouped_cross_validation_with_locked_test",
+  "validation_coverage": {
+    "expected_occurrences_per_pool_group": 1,
+    "invalid_groups": {}
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "archive": {
+    "bytes": 20289230983,
+    "mode": "streamed selected members only; never extracted",
+    "path": "C:/Users/admactual/Downloads/poker-hand-histories.zip"
+  },
+  "candidate": {
+    "artifact_bundle_sha256": "0c47065be52920dc6741b7614f0fe8cb123176198b3916cebe705cfd18c1aded",
+    "checkpoint_sha256": "54a90eaf8305b7299f4193fa68fe62fed4bffcbc58be9179bd3177cb3b8af7fb",
+    "configuration_sha256": "af64e7f3906a2c27d2e6d3bae9b169923db9d8de86c9761fcaba7218ba7a6310",
+    "dataset_fingerprint": "208811457eacb804130c534932191658ec1ca04ca8a0ad23f1db8ef32379554b",
+    "optimizer_step": 5000,
+    "run_id": "postflop-enrich50-v1-seed4099",
+    "seed": 4099
+  },
+  "checkpoint": {
+    "bytes": 129484854,
+    "path": "runs/postflop-enrich50-v1-seed4099/best.pt",
+    "sha256": "54a90eaf8305b7299f4193fa68fe62fed4bffcbc58be9179bd3177cb3b8af7fb"
+  },
+  "complete_split": true,
+  "created_utc": "2026-07-28T22:35:10.608531+00:00",
+  "dataset_files": {
+    "meta.pkl": {
+      "bytes": 4600,
+      "path": "data/processed/pluribus_6max_100bb_postflop_enriched_50_v1/meta.pkl",
+      "sha256": "7f0a41605e555dc06533bc1cd7ac7cb14e116ef32506ef27783aa9d85e01fff8"
+    },
+    "val.bin": {
+      "bytes": 621752,
+      "path": "data/processed/pluribus_6max_100bb_postflop_enriched_50_v1/val.bin",
+      "sha256": "d9aecf312cb857515259b8703d24b5014506b35ce09cd999b75fbe79ed679abc"
+    },
+    "val.idx": {
+      "bytes": 47072,
+      "path": "data/processed/pluribus_6max_100bb_postflop_enriched_50_v1/val.idx",
+      "sha256": "f58f7a9072bb6769a27d0512d5f1e47e84ac5ab270791c3c0d4413634db4e426"
+    },
+    "val_loss_mask.bin": {
+      "bytes": 310876,
+      "path": "data/processed/pluribus_6max_100bb_postflop_enriched_50_v1/val_loss_mask.bin",
+      "sha256": "df05a7a5698b7f1dee392b54f9b94c41c6db938c38e1ae4f10a338ac51537819"
+    }
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "NVIDIA RTX A4000",
+    "precision": "bf16",
+    "python": "3.12.13",
+    "pytorch": "2.6.0+cu124"
+  },
+  "evaluator_configuration_sha256": "38c6153f6b65091a8c00bc69dd60f3ad32d9ddf134fcd3f6b4b2905ea336514b",
+  "evaluator_id": "pokergpt-replay-evaluator-v1",
+  "metric_definitions": {
+    "illegal_move": "raw argmax token is not executable without clamping, including minimum-size, all-in under-raise, and action-reopening semantics",
+    "joint_decision_token": "argmax/top-k after softmax over the fixed decision-token vocabulary",
+    "mapped_action": "the same raw token mapped to FOLD/CHECK/CALL/BET/RAISE from exact replay state; top-k sums token probabilities by mapped action",
+    "sizing_range_error_conditional": "non-exact decision token only where the raw prediction maps to the correct aggressive five-way action",
+    "sizing_range_error_overall": "non-exact decision token among every ground-truth aggressive decision; non-aggressive predictions count as errors"
+  },
+  "metrics": {
+    "action_confusion_matrix": {
+      "BET": {
+        "BET": 159,
+        "CALL": 0,
+        "CHECK": 554,
+        "FOLD": 0,
+        "RAISE": 0
+      },
+      "CALL": {
+        "BET": 0,
+        "CALL": 407,
+        "CHECK": 0,
+        "FOLD": 532,
+        "RAISE": 40
+      },
+      "CHECK": {
+        "BET": 96,
+        "CALL": 0,
+        "CHECK": 1420,
+        "FOLD": 3,
+        "RAISE": 6
+      },
+      "FOLD": {
+        "BET": 0,
+        "CALL": 150,
+        "CHECK": 0,
+        "FOLD": 4552,
+        "RAISE": 122
+      },
+      "RAISE": {
+        "BET": 0,
+        "CALL": 89,
+        "CHECK": 12,
+        "FOLD": 406,
+        "RAISE": 632
+      }
+    },
+    "decision_cross_entropy": 0.6680273713399278,
+    "decision_token_confusion_matrix": {
+      "ACTION_ALL_IN": {
+        "ACTION_ALL_IN": 9,
+        "ACTION_FOLD": 10,
+        "ACTION_PASSIVE": 13,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "ACTION_FOLD": {
+        "ACTION_ALL_IN": 12,
+        "ACTION_FOLD": 4552,
+        "ACTION_PASSIVE": 150,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 1,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 21,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 81,
+        "RANGE_2_TO_3": 7,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "ACTION_PASSIVE": {
+        "ACTION_ALL_IN": 15,
+        "ACTION_FOLD": 535,
+        "ACTION_PASSIVE": 1827,
+        "RANGE_0.25_TO_0.5": 69,
+        "RANGE_0.5_TO_0.75": 11,
+        "RANGE_0.75_TO_1": 3,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 21,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 9,
+        "RANGE_2_TO_3": 14,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.25_TO_0.5": {
+        "ACTION_ALL_IN": 3,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 232,
+        "RANGE_0.25_TO_0.5": 75,
+        "RANGE_0.5_TO_0.75": 5,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 1,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.5_TO_0.75": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 2,
+        "ACTION_PASSIVE": 165,
+        "RANGE_0.25_TO_0.5": 19,
+        "RANGE_0.5_TO_0.75": 9,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 1,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0.75_TO_1": {
+        "ACTION_ALL_IN": 5,
+        "ACTION_FOLD": 10,
+        "ACTION_PASSIVE": 84,
+        "RANGE_0.25_TO_0.5": 9,
+        "RANGE_0.5_TO_0.75": 2,
+        "RANGE_0.75_TO_1": 2,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 3,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 3,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_0_TO_0.25": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 33,
+        "RANGE_0.25_TO_0.5": 8,
+        "RANGE_0.5_TO_0.75": 2,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 1,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_1.5_TO_2": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 116,
+        "ACTION_PASSIVE": 52,
+        "RANGE_0.25_TO_0.5": 1,
+        "RANGE_0.5_TO_0.75": 1,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 85,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 100,
+        "RANGE_2_TO_3": 11,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_10_TO_20": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 0,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_1_TO_1.5": {
+        "ACTION_ALL_IN": 1,
+        "ACTION_FOLD": 233,
+        "ACTION_PASSIVE": 52,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 1,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 24,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 342,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_2_TO_3": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 31,
+        "ACTION_PASSIVE": 20,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 1,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 7,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 1,
+        "RANGE_2_TO_3": 49,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_3_TO_5": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 4,
+        "ACTION_PASSIVE": 4,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 1,
+        "RANGE_2_TO_3": 7,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      },
+      "RANGE_5_TO_10": {
+        "ACTION_ALL_IN": 0,
+        "ACTION_FOLD": 0,
+        "ACTION_PASSIVE": 0,
+        "RANGE_0.25_TO_0.5": 0,
+        "RANGE_0.5_TO_0.75": 0,
+        "RANGE_0.75_TO_1": 0,
+        "RANGE_0_TO_0.25": 0,
+        "RANGE_1.5_TO_2": 0,
+        "RANGE_10_TO_20": 0,
+        "RANGE_1_TO_1.5": 0,
+        "RANGE_2_TO_3": 0,
+        "RANGE_3_TO_5": 0,
+        "RANGE_5_TO_10": 0
+      }
+    },
+    "decision_top_k": 3,
+    "decisions": 9180,
+    "illegal_move_breakdown": {
+      "by_predicted_token": {
+        "ACTION_ALL_IN": 2,
+        "ACTION_FOLD": 3,
+        "RANGE_0.25_TO_0.5": 23
+      },
+      "by_reason": {
+        "FOLD is unavailable": 3,
+        "RAISE is unavailable": 2,
+        "bet is below the minimum and is not an all-in": 23
+      }
+    },
+    "illegal_move_rate": 0.0030501089324618735,
+    "illegal_moves": 28,
+    "joint_decision_token_accuracy": 0.7571895424836601,
+    "joint_decision_token_top_k_accuracy": 0.9667755991285403,
+    "mapped_action_accuracy": 0.7810457516339869,
+    "mapped_action_top_k": 2,
+    "mapped_action_top_k_accuracy": 0.9752723311546841,
+    "per_street": {
+      "FLOP": {
+        "decisions": 1403,
+        "illegal_move_rate": 0.017106200997861726,
+        "illegal_moves": 24,
+        "joint_decision_token_accuracy": 0.6678545972915182,
+        "joint_decision_token_top_k_accuracy": 0.9522451888809693,
+        "mapped_action_accuracy": 0.6977904490377762,
+        "mapped_action_top_k_accuracy": 0.9714896650035638,
+        "sizing": {
+          "aggressive_action_correct_decisions": 118,
+          "ground_truth_aggressive_decisions": 330,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.3559322033898305,
+          "range_error_rate_overall": 0.7696969696969697,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.08676377358293963,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.1656327705502859
+        }
+      },
+      "PREFLOP": {
+        "decisions": 6161,
+        "illegal_move_rate": 0.00016231131309852296,
+        "illegal_moves": 1,
+        "joint_decision_token_accuracy": 0.8173997727641616,
+        "joint_decision_token_top_k_accuracy": 0.9883135854569064,
+        "mapped_action_accuracy": 0.8423957149813343,
+        "mapped_action_top_k_accuracy": 0.9774387274793053,
+        "sizing": {
+          "aggressive_action_correct_decisions": 630,
+          "ground_truth_aggressive_decisions": 1084,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.24444444444444444,
+          "range_error_rate_overall": 0.5608856088560885,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.047848410287331736,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.13532629608085753
+        }
+      },
+      "RIVER": {
+        "decisions": 685,
+        "illegal_move_rate": 0.00291970802919708,
+        "illegal_moves": 2,
+        "joint_decision_token_accuracy": 0.5708029197080292,
+        "joint_decision_token_top_k_accuracy": 0.8759124087591241,
+        "mapped_action_accuracy": 0.5912408759124088,
+        "mapped_action_top_k_accuracy": 0.9547445255474453,
+        "sizing": {
+          "aggressive_action_correct_decisions": 31,
+          "ground_truth_aggressive_decisions": 211,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.45161290322580644,
+          "range_error_rate_overall": 0.919431279620853,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.3442191930085064,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.4024590194466019
+        }
+      },
+      "TURN": {
+        "decisions": 931,
+        "illegal_move_rate": 0.0010741138560687433,
+        "illegal_moves": 1,
+        "joint_decision_token_accuracy": 0.6305048335123523,
+        "joint_decision_token_top_k_accuracy": 0.9129967776584318,
+        "mapped_action_accuracy": 0.640171858216971,
+        "mapped_action_top_k_accuracy": 0.9817400644468314,
+        "sizing": {
+          "aggressive_action_correct_decisions": 12,
+          "ground_truth_aggressive_decisions": 227,
+          "range_error_rate_conditional_on_aggressive_action_correct": 0.75,
+          "range_error_rate_overall": 0.986784140969163,
+          "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.33233162941929356,
+          "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.4568335451281058
+        }
+      }
+    },
+    "sizing": {
+      "aggressive_action_correct_decisions": 791,
+      "ground_truth_aggressive_decisions": 1852,
+      "range_error_rate_conditional_on_aggressive_action_correct": 0.27686472819216185,
+      "range_error_rate_overall": 0.6911447084233261,
+      "range_interval_distance_mae_conditional_on_aggressive_action_correct": 0.06958457433641099,
+      "representative_ratio_mae_conditional_on_aggressive_action_correct": 0.15519401466530455
+    }
+  },
+  "prediction_policy": "decision_token_argmax",
+  "report_format_version": 1,
+  "selection": {
+    "bytes": 5021383,
+    "path": "data/selected_nt_6max_v0.8.1.jsonl",
+    "sha256": "e025d471aaa1c1ddea741dd9b6ee0b9dc92ef0bac52683b8e9b1aad7b445e797"
+  },
+  "split": "val"
+}

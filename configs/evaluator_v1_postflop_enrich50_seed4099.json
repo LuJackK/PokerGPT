@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "evaluator_id": "pokergpt-replay-evaluator-v1",
+  "prediction_policy": "decision_token_argmax",
+  "decision_top_k": 3,
+  "mapped_action_top_k": 2,
+  "batch_size": 64,
+  "device": "auto",
+  "precision": "auto",
+  "candidate": {
+    "run_id": "postflop-enrich50-v1-seed4099",
+    "seed": 4099,
+    "optimizer_step": 5000,
+    "checkpoint_sha256": "54a90eaf8305b7299f4193fa68fe62fed4bffcbc58be9179bd3177cb3b8af7fb",
+    "configuration_sha256": "af64e7f3906a2c27d2e6d3bae9b169923db9d8de86c9761fcaba7218ba7a6310",
+    "dataset_fingerprint": "208811457eacb804130c534932191658ec1ca04ca8a0ad23f1db8ef32379554b",
+    "artifact_bundle_sha256": "0c47065be52920dc6741b7614f0fe8cb123176198b3916cebe705cfd18c1aded"
+  },
+  "freeze_files": [
+    "configs/evaluator_v1_postflop_enrich50_seed4099.json",
+    "evaluate_poker.py",
+    "poker_model/checkpoint.py",
+    "poker_model/data.py",
+    "poker_model/decision.py",
+    "poker_model/evaluation.py",
+    "poker_model/evaluation_access.py",
+    "poker_model/evaluation_freeze.py",
+    "poker_model/evaluator.py",
+    "poker_model/legality.py",
+    "poker_model/model.py",
+    "poker_pipeline/legality.py",
+    "poker_pipeline/phh.py",
+    "poker_pipeline/tokenizer.py",
+    "docs/evaluation_protocol_v1.md",
+    "test/test_evaluation.py",
+    "test/test_evaluator.py",
+    "test/test_legality.py"
+  ]
+}

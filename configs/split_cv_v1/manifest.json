@@ -1,0 +1,123 @@
+{
+  "format_version": 1,
+  "protocol": "paired_recipes_across_session_grouped_folds",
+  "recipes": [
+    "baseline",
+    "selected"
+  ],
+  "runs": [
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold1-baseline-seed4099.json",
+      "config_sha256": "fa4fe6f208354155efbb7b0e1cbcc966abf29232a2ea334d9722c0dff66d1ddc",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-1/processed",
+      "fold": 1,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold1-baseline-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/baseline_v0.8.1.json",
+      "template_sha256": "e6048eed461020d7ab261cb3158ba5a58720779eb693c6a78b5cd48bb6c75966",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold1-selected-seed4099.json",
+      "config_sha256": "52e175534d431842a1d4e06cd11bc5d4dc758d3a4e37ef345315f14d8ccfbacc",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-1/processed",
+      "fold": 1,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold1-selected-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/pretrain_selected_v0.8.1_seed4099.json",
+      "template_sha256": "6e5971a2528bb3c01cc4e0bd7fa9537de2720e777c777074fee390516369a7fb",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold2-baseline-seed4099.json",
+      "config_sha256": "b4d469914344657f1e1ea31db8a00becb97fd61a710ebefe2374518340726721",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-2/processed",
+      "fold": 2,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold2-baseline-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/baseline_v0.8.1.json",
+      "template_sha256": "e6048eed461020d7ab261cb3158ba5a58720779eb693c6a78b5cd48bb6c75966",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold2-selected-seed4099.json",
+      "config_sha256": "bdb3cc17124d369dd2294bd13319731be47b9f64e277fe9d22eba5f0505d0338",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-2/processed",
+      "fold": 2,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold2-selected-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/pretrain_selected_v0.8.1_seed4099.json",
+      "template_sha256": "6e5971a2528bb3c01cc4e0bd7fa9537de2720e777c777074fee390516369a7fb",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold3-baseline-seed4099.json",
+      "config_sha256": "aa6872af5dac23818ab9892e1762ae3fbe131300c0b5d8b41d74bd52ab3cff82",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-3/processed",
+      "fold": 3,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold3-baseline-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/baseline_v0.8.1.json",
+      "template_sha256": "e6048eed461020d7ab261cb3158ba5a58720779eb693c6a78b5cd48bb6c75966",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold3-selected-seed4099.json",
+      "config_sha256": "bbb41aa3c8d74013e1adf3e2bb8b30f867807b23537903a2b88153efa8a0a8ce",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-3/processed",
+      "fold": 3,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold3-selected-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/pretrain_selected_v0.8.1_seed4099.json",
+      "template_sha256": "6e5971a2528bb3c01cc4e0bd7fa9537de2720e777c777074fee390516369a7fb",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold4-baseline-seed4099.json",
+      "config_sha256": "f492aefd0f7983a221fa44b112bb6bcdf688971b0b5b6a69736291aaa846d574",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-4/processed",
+      "fold": 4,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold4-baseline-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/baseline_v0.8.1.json",
+      "template_sha256": "e6048eed461020d7ab261cb3158ba5a58720779eb693c6a78b5cd48bb6c75966",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold4-selected-seed4099.json",
+      "config_sha256": "587d13666658db5cc8a3a592938b5e604c8b657e9d98f63a0663f43b3b7360a0",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-4/processed",
+      "fold": 4,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold4-selected-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/pretrain_selected_v0.8.1_seed4099.json",
+      "template_sha256": "6e5971a2528bb3c01cc4e0bd7fa9537de2720e777c777074fee390516369a7fb",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold5-baseline-seed4099.json",
+      "config_sha256": "d07c351f802b5180c7b8d23f0ac71b271b7b677f53f3d5d3720a884b42c1a170",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-5/processed",
+      "fold": 5,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold5-baseline-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/baseline_v0.8.1.json",
+      "template_sha256": "e6048eed461020d7ab261cb3158ba5a58720779eb693c6a78b5cd48bb6c75966",
+      "training_seed": 4099
+    },
+    {
+      "config": "C:/Users/admactual/PokerGPT/configs/split_cv_v1/splitcv-v1-fold5-selected-seed4099.json",
+      "config_sha256": "c8229872adf071f794a7d87f2a7da620b6f974d8ed4f34cc95e0c8925c9f9bd0",
+      "data_dir": "data/split_experiments/session_cv_v1/fold-5/processed",
+      "fold": 5,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold5-selected-seed4099",
+      "template": "C:/Users/admactual/PokerGPT/configs/pretrain_selected_v0.8.1_seed4099.json",
+      "template_sha256": "6e5971a2528bb3c01cc4e0bd7fa9537de2720e777c777074fee390516369a7fb",
+      "training_seed": 4099
+    }
+  ],
+  "split_manifest": "C:/Users/admactual/PokerGPT/data/split_experiments/session_cv_v1/manifest.json",
+  "split_manifest_sha256": "5e4d6526ff41a2c7c6d321ba5255a75af24919606ff54bac5ae5aabf57da0b9b",
+  "training_seed": 4099
+}

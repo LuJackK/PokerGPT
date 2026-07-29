@@ -1341,3 +1341,104 @@ The held-out test split was not evaluated with the model. This one run is a
 compute-matched descriptive result, not evidence separating player identity
 from data volume. Equally sized human-only and mixed-player controls remain
 required; human-perspective validation remains a transfer diagnostic.
+
+## 2026-07-29 - Postflop enrichment ladder completed
+
+Implemented a deterministic cohort builder over the validated v0.8.1 prepared
+binaries. Under the locked representation, each `CURRENT_BOARD` token marks
+one hero postflop decision, allowing cohorts to be derived without another raw
+ZIP pass. The builder preserves complete trajectories, retains all 9,512
+postflop-actor trajectories and all 25,296 postflop training decisions, and
+adds a stable nested prefix of preflop-only trajectories for target shares.
+It proves every derived trajectory byte-for-byte against the source. Natural
+validation is copied byte-identically, while sealed test binaries are
+intentionally absent.
+
+Generated three training cohorts: 40% with 36,090 trajectories and 63,240
+decisions; 50% with 23,866 trajectories and 50,592 decisions; and the
+postflop-actor-only extreme with 9,512 trajectories, 35,775 decisions, and a
+70.7086% postflop share. All 66 tests passed after adding cohort construction
+and alignment coverage.
+
+Ran all three arms for the complete 8,000-step seed-4099 selected recipe:
+10.8M parameters, `1e-4 / 1e-5`, dropout 0, weight decay 0.1, deterministic
+CUDA BF16, and `64 x 2` complete-trajectory batches. The 40% arm selected step
+7,000 at natural-validation loss 0.568653; 50% selected step 5,000 at 0.670645;
+and the extreme selected the first step-250 checkpoint at 3.302105, with final
+loss rising to 6.135055. Fixed compute caused approximately 28.38, 42.90, and
+107.40 decision epochs respectively, versus 20.43 for the natural control.
+
+Replay-aware natural validation found postflop mapped-action accuracy
+0.658827, 0.655846, and 0.616761 for 40%, 50%, and the extreme, versus
+0.652534 for the natural seed-4099 control. The 40% arm also improved preflop
+to 0.898718 and overall accuracy to 0.819826, but illegal moves rose from 8 to
+23 and conditional sizing error worsened to 0.255092. Its +0.629-point
+postflop gain and 0.32% loss improvement do not meet the preregistered +1-point
+or 1% advancement rules. The 50% arm lost 5.356 preflop points and the extreme
+collapsed to 0.229184 preflop and 0.356645 overall action accuracy. No arm
+advances.
+
+Another workspace cross-validation task shared the GPU during portions of
+these runs. Deterministic checkpoints and metrics remain valid, but throughput
+and wall-clock values are excluded. The 50% arm was deliberately stopped after
+an atomic step-250 checkpoint when contention was first detected, then resumed
+with full optimizer, scheduler, sampler, counter, and RNG restoration.
+
+The result confirms the future-conditioning caveat: selecting a trajectory
+because the hero later acts postflop changes the retained preflop policy
+distribution. Future postflop emphasis should use natural-population
+trajectory oversampling or street-aware loss weighting rather than stronger
+filtering. Exact identities and reports are under
+`reports/postflop-enrichment-v1/`. The frozen held-out test, final report,
+access receipt, and evaluator identity were not accessed or changed.
+
+## 2026-07-29 - Session-grouped split robustness suite started
+
+Preregistered `session-cv-v1` to measure validation-session robustness without
+revising or accessing the frozen held-out test. A deterministic allocator
+partitions all 88 session groups from the original train/validation pool into
+five disjoint validation folds. Every exploratory group appears in validation
+exactly once. The original four test groups and 500 test hands remain locked in
+every selection.
+
+Fold validation sizes are 1,893, 1,891, 1,892, 1,912, and 1,912 hands across
+18, 17, 17, 18, and 18 session groups. All five streamed artifact preparations
+completed with zero parse errors and passed the standard artifact validator.
+The prepared test token, index, and loss-mask files are byte-identical to the
+frozen v0.8.1 release in every fold.
+
+The paired comparison trains the original baseline recipe and the selected
+`1e-4 / 1e-5`, dropout-0 recipe on every fold at the same seed 4099 and fixed
+8,000-step budget. Primary evaluation is replay-aware validation postflop
+mapped-action accuracy. The held-out test is not model-evaluated. Training
+throughput will not be compared for any runs that overlap other GPU workloads.
+
+## 2026-07-29 - Session-grouped split robustness suite completed
+
+All ten paired `session-cv-v1` runs completed their full 8,000-step schedules
+and were replay-evaluated on validation only. Across the five folds, the
+original baseline recipe achieved mean postflop mapped-action accuracy
+0.644727 with sample standard deviation 0.008016. The selected `1e-4 / 1e-5`,
+dropout-0 recipe achieved 0.652385 with sample standard deviation 0.004241.
+The mean paired improvement was 0.007658, and the selected recipe improved the
+postflop metric in all five folds.
+
+Mean overall mapped-action accuracy improved from 0.782133 to 0.810137, while
+mean best validation loss fell from 0.656514 to 0.588013. Conditional
+sizing-range error improved from 0.249475 to 0.237816. Mean illegal-move rate
+rose from 0.000895 to 0.001156, a paired increase of 0.000261; the selected
+fold-4 checkpoint produced 48 illegal moves and remains an explicit
+fold-specific stability warning.
+
+The result supports that the selected recipe's direction is not an artifact of
+the original seven validation sessions. Its mean 0.766-point postflop gain is
+nevertheless below the preregistered one-point advancement threshold, so the
+postflop magnitude remains modest even though validation loss and overall
+action accuracy improve strongly. Throughput and wall-clock comparisons are
+excluded because the postflop-enrichment task shared the GPU during part of the
+suite.
+
+Exact per-fold and aggregate reports are under `reports/session-cv-v1/`. Every
+one of the 88 exploratory groups appeared in validation exactly once. The
+original four test groups, frozen final report, access receipt, and evaluator
+identity were not accessed or changed.

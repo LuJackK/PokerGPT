@@ -1,0 +1,40 @@
+{
+  "batch_size": 64,
+  "candidate": {
+    "artifact_bundle_note": "Validation-only split experiment; identity is the fold preprocessing manifest rather than a release bundle.",
+    "artifact_bundle_sha256": "e6793bec30c5049b3167424244d2b4d2b3ab81392b58e70996360b5c2caf7781",
+    "checkpoint_sha256": "20925845a638720580ca90ffba7a13a740f0b3a5baf85cef08d3167fa0e104a9",
+    "configuration_sha256": "e480b1059e6f67ebb2abf162400b5ac55370fbc70274c093d788e7add08e38b8",
+    "dataset_fingerprint": "4bddd990ce864270b35a799954bdd6e19ce097593f8cd776c00ec6dc09346422",
+    "optimizer_step": 6750,
+    "run_id": "splitcv-v1-fold1-baseline-seed4099",
+    "seed": 4099
+  },
+  "decision_top_k": 3,
+  "device": "auto",
+  "evaluator_id": "pokergpt-replay-evaluator-v1-session-cv-validation",
+  "format_version": 1,
+  "freeze_files": [
+    "configs/evaluator_v1.json",
+    "evaluate_poker.py",
+    "poker_model/checkpoint.py",
+    "poker_model/data.py",
+    "poker_model/decision.py",
+    "poker_model/evaluation.py",
+    "poker_model/evaluation_access.py",
+    "poker_model/evaluation_freeze.py",
+    "poker_model/evaluator.py",
+    "poker_model/legality.py",
+    "poker_model/model.py",
+    "poker_pipeline/legality.py",
+    "poker_pipeline/phh.py",
+    "poker_pipeline/tokenizer.py",
+    "docs/evaluation_protocol_v1.md",
+    "test/test_evaluation.py",
+    "test/test_evaluator.py",
+    "test/test_legality.py"
+  ],
+  "mapped_action_top_k": 2,
+  "precision": "auto",
+  "prediction_policy": "decision_token_argmax"
+}

@@ -1,0 +1,613 @@
+{
+  "counts": {
+    "action:BET": 6989,
+    "action:CALL": 9736,
+    "action:CHECK": 14877,
+    "action:FOLD": 48271,
+    "action:RAISE": 11483,
+    "decision_token:ACTION_ALL_IN": 344,
+    "decision_token:ACTION_FOLD": 48271,
+    "decision_token:ACTION_PASSIVE": 24613,
+    "decision_token:RANGE_0.25_TO_0.5": 3308,
+    "decision_token:RANGE_0.5_TO_0.75": 1742,
+    "decision_token:RANGE_0.75_TO_1": 1172,
+    "decision_token:RANGE_0_TO_0.25": 428,
+    "decision_token:RANGE_1.5_TO_2": 3235,
+    "decision_token:RANGE_10_TO_20": 1,
+    "decision_token:RANGE_1_TO_1.5": 6977,
+    "decision_token:RANGE_2_TO_3": 1160,
+    "decision_token:RANGE_3_TO_5": 104,
+    "decision_token:RANGE_5_TO_10": 1,
+    "hands_processed": 10000,
+    "postflop_supervised_decisions": 29656,
+    "source:pluribus:trajectories": 58942,
+    "split:test:hands": 500,
+    "split:test:postflop_supervised_decisions": 1341,
+    "split:test:supervised_decisions": 4414,
+    "split:test:tokens": 150803,
+    "split:test:trajectories": 2946,
+    "split:train:hands": 7609,
+    "split:train:postflop_supervised_decisions": 22636,
+    "split:train:supervised_decisions": 69579,
+    "split:train:tokens": 2365417,
+    "split:train:trajectories": 44834,
+    "split:val:hands": 1891,
+    "split:val:postflop_supervised_decisions": 5679,
+    "split:val:supervised_decisions": 17363,
+    "split:val:tokens": 592366,
+    "split:val:trajectories": 11162,
+    "street:FLOP": 14077,
+    "street:PREFLOP": 61700,
+    "street:RIVER": 6385,
+    "street:TURN": 9194,
+    "supervised_decisions": 91356,
+    "unknown_hero_trajectories_skipped": 0
+  },
+  "dataset_identity": "pluribus_6max_100bb_spr_position_single_decision_v5",
+  "decisions_per_trajectory": {
+    "max": 8,
+    "mean": 1.5499304400936513,
+    "median": 1,
+    "min": 1
+  },
+  "parse_error_count": 0,
+  "selection_rows": 10000,
+  "token_frequency": {
+    "<BOS>": {
+      "context": 58942,
+      "supervised": 0,
+      "total": 58942
+    },
+    "<EOS>": {
+      "context": 58942,
+      "supervised": 0,
+      "total": 58942
+    },
+    "<PAD>": {
+      "context": 0,
+      "supervised": 0,
+      "total": 0
+    },
+    "<PLAYER_1_DECISION>": {
+      "context": 91356,
+      "supervised": 0,
+      "total": 91356
+    },
+    "ACTION_ALL_IN": {
+      "context": 0,
+      "supervised": 344,
+      "total": 344
+    },
+    "ACTION_BET": {
+      "context": 7546,
+      "supervised": 0,
+      "total": 7546
+    },
+    "ACTION_CALL": {
+      "context": 12468,
+      "supervised": 0,
+      "total": 12468
+    },
+    "ACTION_CHECK": {
+      "context": 15956,
+      "supervised": 0,
+      "total": 15956
+    },
+    "ACTION_FOLD": {
+      "context": 128542,
+      "supervised": 48271,
+      "total": 176813
+    },
+    "ACTION_PASSIVE": {
+      "context": 0,
+      "supervised": 24613,
+      "total": 24613
+    },
+    "ACTION_RAISE": {
+      "context": 32604,
+      "supervised": 0,
+      "total": 32604
+    },
+    "AMOUNT_BB": {
+      "context": 52618,
+      "supervised": 0,
+      "total": 52618
+    },
+    "AMOUNT_POT": {
+      "context": 52618,
+      "supervised": 0,
+      "total": 52618
+    },
+    "BOARD_REVEAL": {
+      "context": 24442,
+      "supervised": 0,
+      "total": 24442
+    },
+    "CARD_2c": {
+      "context": 5778,
+      "supervised": 0,
+      "total": 5778
+    },
+    "CARD_2d": {
+      "context": 5720,
+      "supervised": 0,
+      "total": 5720
+    },
+    "CARD_2h": {
+      "context": 5438,
+      "supervised": 0,
+      "total": 5438
+    },
+    "CARD_2s": {
+      "context": 5746,
+      "supervised": 0,
+      "total": 5746
+    },
+    "CARD_3c": {
+      "context": 6068,
+      "supervised": 0,
+      "total": 6068
+    },
+    "CARD_3d": {
+      "context": 5604,
+      "supervised": 0,
+      "total": 5604
+    },
+    "CARD_3h": {
+      "context": 5698,
+      "supervised": 0,
+      "total": 5698
+    },
+    "CARD_3s": {
+      "context": 5828,
+      "supervised": 0,
+      "total": 5828
+    },
+    "CARD_4c": {
+      "context": 6134,
+      "supervised": 0,
+      "total": 6134
+    },
+    "CARD_4d": {
+      "context": 6573,
+      "supervised": 0,
+      "total": 6573
+    },
+    "CARD_4h": {
+      "context": 6235,
+      "supervised": 0,
+      "total": 6235
+    },
+    "CARD_4s": {
+      "context": 5770,
+      "supervised": 0,
+      "total": 5770
+    },
+    "CARD_5c": {
+      "context": 6395,
+      "supervised": 0,
+      "total": 6395
+    },
+    "CARD_5d": {
+      "context": 6116,
+      "supervised": 0,
+      "total": 6116
+    },
+    "CARD_5h": {
+      "context": 6294,
+      "supervised": 0,
+      "total": 6294
+    },
+    "CARD_5s": {
+      "context": 6236,
+      "supervised": 0,
+      "total": 6236
+    },
+    "CARD_6c": {
+      "context": 6179,
+      "supervised": 0,
+      "total": 6179
+    },
+    "CARD_6d": {
+      "context": 6079,
+      "supervised": 0,
+      "total": 6079
+    },
+    "CARD_6h": {
+      "context": 6438,
+      "supervised": 0,
+      "total": 6438
+    },
+    "CARD_6s": {
+      "context": 6146,
+      "supervised": 0,
+      "total": 6146
+    },
+    "CARD_7c": {
+      "context": 6455,
+      "supervised": 0,
+      "total": 6455
+    },
+    "CARD_7d": {
+      "context": 6450,
+      "supervised": 0,
+      "total": 6450
+    },
+    "CARD_7h": {
+      "context": 6453,
+      "supervised": 0,
+      "total": 6453
+    },
+    "CARD_7s": {
+      "context": 6384,
+      "supervised": 0,
+      "total": 6384
+    },
+    "CARD_8c": {
+      "context": 6600,
+      "supervised": 0,
+      "total": 6600
+    },
+    "CARD_8d": {
+      "context": 6653,
+      "supervised": 0,
+      "total": 6653
+    },
+    "CARD_8h": {
+      "context": 6461,
+      "supervised": 0,
+      "total": 6461
+    },
+    "CARD_8s": {
+      "context": 6485,
+      "supervised": 0,
+      "total": 6485
+    },
+    "CARD_9c": {
+      "context": 6654,
+      "supervised": 0,
+      "total": 6654
+    },
+    "CARD_9d": {
+      "context": 6614,
+      "supervised": 0,
+      "total": 6614
+    },
+    "CARD_9h": {
+      "context": 6823,
+      "supervised": 0,
+      "total": 6823
+    },
+    "CARD_9s": {
+      "context": 6520,
+      "supervised": 0,
+      "total": 6520
+    },
+    "CARD_Ac": {
+      "context": 7465,
+      "supervised": 0,
+      "total": 7465
+    },
+    "CARD_Ad": {
+      "context": 7957,
+      "supervised": 0,
+      "total": 7957
+    },
+    "CARD_Ah": {
+      "context": 7369,
+      "supervised": 0,
+      "total": 7369
+    },
+    "CARD_As": {
+      "context": 8077,
+      "supervised": 0,
+      "total": 8077
+    },
+    "CARD_Jc": {
+      "context": 6960,
+      "supervised": 0,
+      "total": 6960
+    },
+    "CARD_Jd": {
+      "context": 6853,
+      "supervised": 0,
+      "total": 6853
+    },
+    "CARD_Jh": {
+      "context": 6846,
+      "supervised": 0,
+      "total": 6846
+    },
+    "CARD_Js": {
+      "context": 6988,
+      "supervised": 0,
+      "total": 6988
+    },
+    "CARD_Kc": {
+      "context": 7071,
+      "supervised": 0,
+      "total": 7071
+    },
+    "CARD_Kd": {
+      "context": 6989,
+      "supervised": 0,
+      "total": 6989
+    },
+    "CARD_Kh": {
+      "context": 6757,
+      "supervised": 0,
+      "total": 6757
+    },
+    "CARD_Ks": {
+      "context": 6721,
+      "supervised": 0,
+      "total": 6721
+    },
+    "CARD_Qc": {
+      "context": 6856,
+      "supervised": 0,
+      "total": 6856
+    },
+    "CARD_Qd": {
+      "context": 7043,
+      "supervised": 0,
+      "total": 7043
+    },
+    "CARD_Qh": {
+      "context": 7210,
+      "supervised": 0,
+      "total": 7210
+    },
+    "CARD_Qs": {
+      "context": 7010,
+      "supervised": 0,
+      "total": 7010
+    },
+    "CARD_Tc": {
+      "context": 6910,
+      "supervised": 0,
+      "total": 6910
+    },
+    "CARD_Td": {
+      "context": 6678,
+      "supervised": 0,
+      "total": 6678
+    },
+    "CARD_Th": {
+      "context": 6658,
+      "supervised": 0,
+      "total": 6658
+    },
+    "CARD_Ts": {
+      "context": 6941,
+      "supervised": 0,
+      "total": 6941
+    },
+    "COUNT_1": {
+      "context": 13292,
+      "supervised": 0,
+      "total": 13292
+    },
+    "COUNT_3": {
+      "context": 25227,
+      "supervised": 0,
+      "total": 25227
+    },
+    "COUNT_4": {
+      "context": 9194,
+      "supervised": 0,
+      "total": 9194
+    },
+    "COUNT_5": {
+      "context": 6385,
+      "supervised": 0,
+      "total": 6385
+    },
+    "CURRENT_BOARD": {
+      "context": 29656,
+      "supervised": 0,
+      "total": 29656
+    },
+    "PLAYER_1": {
+      "context": 91356,
+      "supervised": 0,
+      "total": 91356
+    },
+    "PLAYER_1_HOLE_CARDS": {
+      "context": 91356,
+      "supervised": 0,
+      "total": 91356
+    },
+    "PLAYER_2": {
+      "context": 83451,
+      "supervised": 0,
+      "total": 83451
+    },
+    "PLAYER_3": {
+      "context": 81809,
+      "supervised": 0,
+      "total": 81809
+    },
+    "PLAYER_4": {
+      "context": 81653,
+      "supervised": 0,
+      "total": 81653
+    },
+    "PLAYER_5": {
+      "context": 83000,
+      "supervised": 0,
+      "total": 83000
+    },
+    "PLAYER_6": {
+      "context": 85777,
+      "supervised": 0,
+      "total": 85777
+    },
+    "POSITION_BIG_BLIND": {
+      "context": 8942,
+      "supervised": 0,
+      "total": 8942
+    },
+    "POSITION_BUTTON": {
+      "context": 10000,
+      "supervised": 0,
+      "total": 10000
+    },
+    "POSITION_CUTOFF": {
+      "context": 10000,
+      "supervised": 0,
+      "total": 10000
+    },
+    "POSITION_HIJACK": {
+      "context": 10000,
+      "supervised": 0,
+      "total": 10000
+    },
+    "POSITION_SMALL_BLIND": {
+      "context": 10000,
+      "supervised": 0,
+      "total": 10000
+    },
+    "POSITION_UTG": {
+      "context": 10000,
+      "supervised": 0,
+      "total": 10000
+    },
+    "POT_SIZE_BB": {
+      "context": 91356,
+      "supervised": 0,
+      "total": 91356
+    },
+    "RANGE_0.25_TO_0.5": {
+      "context": 14469,
+      "supervised": 3308,
+      "total": 17777
+    },
+    "RANGE_0.5_TO_0.75": {
+      "context": 5858,
+      "supervised": 1742,
+      "total": 7600
+    },
+    "RANGE_0.75_TO_1": {
+      "context": 34434,
+      "supervised": 1172,
+      "total": 35606
+    },
+    "RANGE_0_TO_0.25": {
+      "context": 2149,
+      "supervised": 428,
+      "total": 2577
+    },
+    "RANGE_1.5_TO_2": {
+      "context": 29342,
+      "supervised": 3235,
+      "total": 32577
+    },
+    "RANGE_100_TO_150": {
+      "context": 371,
+      "supervised": 0,
+      "total": 371
+    },
+    "RANGE_10_TO_20": {
+      "context": 54021,
+      "supervised": 1,
+      "total": 54022
+    },
+    "RANGE_1_TO_1.5": {
+      "context": 66241,
+      "supervised": 6977,
+      "total": 73218
+    },
+    "RANGE_20_TO_50": {
+      "context": 93333,
+      "supervised": 0,
+      "total": 93333
+    },
+    "RANGE_2_TO_3": {
+      "context": 39225,
+      "supervised": 1160,
+      "total": 40385
+    },
+    "RANGE_3_TO_5": {
+      "context": 40361,
+      "supervised": 104,
+      "total": 40465
+    },
+    "RANGE_50_TO_75": {
+      "context": 146267,
+      "supervised": 0,
+      "total": 146267
+    },
+    "RANGE_5_TO_10": {
+      "context": 48673,
+      "supervised": 1,
+      "total": 48674
+    },
+    "RANGE_75_TO_100": {
+      "context": 597,
+      "supervised": 0,
+      "total": 597
+    },
+    "RANGE_GT_150": {
+      "context": 33,
+      "supervised": 0,
+      "total": 33
+    },
+    "RANGE_ZERO": {
+      "context": 22135,
+      "supervised": 0,
+      "total": 22135
+    },
+    "STACK_POT": {
+      "context": 309561,
+      "supervised": 0,
+      "total": 309561
+    },
+    "STATUS_ACTIVE": {
+      "context": 309561,
+      "supervised": 0,
+      "total": 309561
+    },
+    "STATUS_ALL_IN": {
+      "context": 369,
+      "supervised": 0,
+      "total": 369
+    },
+    "TO_CALL_BB": {
+      "context": 91356,
+      "supervised": 0,
+      "total": 91356
+    }
+  },
+  "training_range_representative_samples": {
+    "RANGE_0.25_TO_0.5": 2524,
+    "RANGE_0.5_TO_0.75": 1353,
+    "RANGE_0.75_TO_1": 874,
+    "RANGE_0_TO_0.25": 314,
+    "RANGE_1.5_TO_2": 2524,
+    "RANGE_10_TO_20": 0,
+    "RANGE_1_TO_1.5": 5277,
+    "RANGE_2_TO_3": 865,
+    "RANGE_3_TO_5": 84,
+    "RANGE_5_TO_10": 1
+  },
+  "trajectory_length": {
+    "max": 255,
+    "mean": 52.73974415527128,
+    "median": 36,
+    "min": 28,
+    "over_block_size": 0,
+    "p95": 144,
+    "p99": 175
+  },
+  "writer_tokens": {
+    "test": 150803,
+    "train": 2365417,
+    "val": 592366
+  },
+  "writer_trajectories": {
+    "test": 2946,
+    "train": 44834,
+    "val": 11162
+  }
+}

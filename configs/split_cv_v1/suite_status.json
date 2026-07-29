@@ -1,0 +1,218 @@
+{
+  "completed_utc": "2026-07-28T23:59:49.766207+00:00",
+  "format_version": 1,
+  "protocol": "paired_recipes_across_session_grouped_folds",
+  "runs": [
+    {
+      "attempts": [],
+      "completed_step": 8000,
+      "fold": 1,
+      "max_steps": 8000,
+      "note": "already complete before suite launch",
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold1-baseline-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T22:38:47.588133+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T22:25:49.552282+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold1-selected-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold1-selected-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T22:38:47.647690+00:00",
+      "fold": 1,
+      "max_steps": 8000,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold1-selected-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T22:55:08.878593+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T22:38:47.649502+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold2-baseline-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold2-baseline-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T22:55:08.961311+00:00",
+      "fold": 2,
+      "max_steps": 8000,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold2-baseline-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:05:16.176999+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T22:55:08.963315+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold2-selected-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold2-selected-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:05:16.260371+00:00",
+      "fold": 2,
+      "max_steps": 8000,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold2-selected-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:14:31.882491+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:05:16.262376+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold3-baseline-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold3-baseline-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:14:31.975265+00:00",
+      "fold": 3,
+      "max_steps": 8000,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold3-baseline-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:23:25.418220+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:14:31.977270+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold3-selected-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold3-selected-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:23:25.510922+00:00",
+      "fold": 3,
+      "max_steps": 8000,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold3-selected-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:32:41.748430+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:23:25.512926+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold4-baseline-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold4-baseline-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:32:41.837228+00:00",
+      "fold": 4,
+      "max_steps": 8000,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold4-baseline-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:41:35.426895+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:32:41.839235+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold4-selected-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold4-selected-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:41:35.517497+00:00",
+      "fold": 4,
+      "max_steps": 8000,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold4-selected-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:50:54.219715+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:41:35.519500+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold5-baseline-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold5-baseline-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:50:54.310495+00:00",
+      "fold": 5,
+      "max_steps": 8000,
+      "recipe": "baseline",
+      "run_id": "splitcv-v1-fold5-baseline-seed4099",
+      "status": "complete"
+    },
+    {
+      "attempts": [
+        {
+          "attempt": 1,
+          "completed_step": 8000,
+          "finished_utc": "2026-07-28T23:59:49.673178+00:00",
+          "mode": "fresh",
+          "return_code": 0,
+          "started_utc": "2026-07-28T23:50:54.312499+00:00",
+          "starting_step": 0,
+          "stderr": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold5-selected-seed4099.attempt1.stderr.log",
+          "stdout": "C:/Users/admactual/PokerGPT/runs/_launch_logs/split_cv_v1/splitcv-v1-fold5-selected-seed4099.attempt1.stdout.log"
+        }
+      ],
+      "completed_step": 8000,
+      "completed_utc": "2026-07-28T23:59:49.762730+00:00",
+      "fold": 5,
+      "max_steps": 8000,
+      "recipe": "selected",
+      "run_id": "splitcv-v1-fold5-selected-seed4099",
+      "status": "complete"
+    }
+  ],
+  "started_utc": "2026-07-28T22:25:49.489388+00:00",
+  "status": "complete",
+  "updated_utc": "2026-07-28T23:59:49.766207+00:00"
+}

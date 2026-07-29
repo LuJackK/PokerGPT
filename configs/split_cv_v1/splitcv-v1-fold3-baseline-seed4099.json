@@ -1,0 +1,69 @@
+{
+  "data_dir": "data/split_experiments/session_cv_v1/fold-3/processed",
+  "dataset": {
+    "block_size": 320,
+    "decision_tokens": [
+      "ACTION_FOLD",
+      "ACTION_PASSIVE",
+      "RANGE_0_TO_0.25",
+      "RANGE_0.25_TO_0.5",
+      "RANGE_0.5_TO_0.75",
+      "RANGE_0.75_TO_1",
+      "RANGE_1_TO_1.5",
+      "RANGE_1.5_TO_2",
+      "RANGE_2_TO_3",
+      "RANGE_3_TO_5",
+      "RANGE_5_TO_10",
+      "RANGE_10_TO_20",
+      "ACTION_ALL_IN"
+    ],
+    "format": "pluribus_6max_100bb_spr_position_single_decision_v5",
+    "pad_token_id": 0,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "version": "0.8.1",
+    "vocab_size": 105
+  },
+  "model": {
+    "bias": false,
+    "dropout": 0.1,
+    "n_embd": 384,
+    "n_head": 6,
+    "n_layer": 6
+  },
+  "run_id": "splitcv-v1-fold3-baseline-seed4099",
+  "runs_dir": "runs",
+  "training": {
+    "adam_betas": [
+      0.9,
+      0.95
+    ],
+    "adam_epsilon": 1e-08,
+    "allow_tf32": false,
+    "archive_interval": 1000,
+    "checkpoint_interval": 250,
+    "compile": false,
+    "deterministic": true,
+    "device": "auto",
+    "gradient_accumulation_steps": 2,
+    "gradient_clip": 1.0,
+    "label_smoothing": 0.0,
+    "loader_workers": 0,
+    "log_interval": 10,
+    "max_steps": 8000,
+    "micro_batch_size": 64,
+    "minimum_learning_rate": 3e-05,
+    "optimizer": "adamw",
+    "peak_learning_rate": 0.0003,
+    "pool_size": 6400,
+    "precision": "auto",
+    "schedule": "cosine",
+    "seed": 4099,
+    "validation_interval": 250,
+    "warmup_steps": 400,
+    "weight_decay": 0.1
+  }
+}

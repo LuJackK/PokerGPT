@@ -127,7 +127,27 @@ guardrail. Neither larger model advances to more seeds, and the roughly 302.5M
 endpoint remains deferred. Exact results and the tradeoff decision are in
 `reports/capacity-screen-v081/summary.md`.
 
-### 3. Action-focused ablations
+### 3. Postflop trajectory enrichment
+
+The seed-4099 40%, 50%, and postflop-actor-only enrichment ladder is complete
+under the selected 10.8M recipe and unchanged natural validation split. The
+40% arm improved postflop mapped-action accuracy from 0.652534 to 0.658827
+without harming overall accuracy, but its +0.629-point gain and 0.32%
+validation-loss improvement are below the preregistered advancement
+thresholds. Illegal moves increased from 8 to 23 and conditional sizing
+worsened slightly.
+
+The 50% arm reached only 0.655846 postflop accuracy while losing 5.356 preflop
+points. The 70.71% postflop-actor-only extreme fell to 0.616761 postflop and
+0.229184 preflop accuracy. Neither passes guardrails. Strong trajectory
+filtering conditions the retained preflop policy on future postflop
+participation, so no cohort advances. Exact construction, exposure, identities,
+and reports are under `reports/postflop-enrichment-v1/`.
+
+Prefer natural-population trajectory oversampling or street-aware loss
+weighting for the next postflop-focused experiment.
+
+### 4. Action-focused ablations
 
 After baseline variance and capacity are known, prioritize:
 

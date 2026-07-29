@@ -191,6 +191,32 @@ seed-4099 baseline, but it is one pragmatic candidate rather than a multi-seed
 comparative result. Its exact identity and validation-only report are recorded;
 the held-out test was not accessed.
 
+The seed-4099 postflop-enrichment ladder is complete using the selected recipe
+and unchanged natural validation. Training postflop-decision shares of 40%,
+50%, and 70.71% produced replay-aware postflop mapped-action accuracy of
+0.658827, 0.655846, and 0.616761, versus 0.652534 for the natural seed-4099
+control. The 40% arm improved overall accuracy to 0.819826 but increased
+illegal moves from 8 to 23; its +0.629-point postflop gain and 0.32% loss
+improvement are below advancement thresholds. The 50% arm lost 5.356 preflop
+points, and the postflop-actor-only extreme collapsed. No filtering arm
+advances. Prefer natural-population oversampling or street-aware loss weighting
+for future postflop emphasis. Exact reports are under
+`reports/postflop-enrichment-v1/`; the held-out test was not accessed.
+
+The five-fold session-grouped split robustness study is complete across the
+9,500 non-test hands. Every one of the 88 exploratory session groups appears in
+validation exactly once, while the original four test groups remain locked and
+unevaluated. At seed 4099, the original baseline recipe averaged 0.644727
+postflop mapped-action accuracy across folds and the selected recipe averaged
+0.652385, a paired gain of 0.007658. The selected recipe also improved mean
+overall mapped-action accuracy by 0.028004 and mean validation loss by 0.068500;
+its postflop gain occurred in all five folds but remains below the
+preregistered one-point advancement threshold. Mean illegal-move rate increased
+by only 0.000261, although fold 4 had 48 illegal moves and should remain visible
+as a stability warning. Exact validation-only reports are under
+`reports/session-cv-v1/`; throughput is excluded because another GPU workload
+overlapped part of the suite, and the held-out test was not accessed.
+
 The replay-aware evaluator is frozen as `pokergpt-replay-evaluator-v1`. It
 streams exact PHH state, proves trajectory alignment against the prepared
 binaries, and reports joint token, mapped five-way action, legality, per-street,
