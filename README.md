@@ -1,7 +1,6 @@
 # PokerGPT data pipeline
 
-Streaming preprocessing for PokerKit PHH/PHHS hand histories. The source ZIP is
-never extracted: archive members are inspected and parsed one at a time.
+Streaming preprocessing for PokerKit PHH/PHHS hand histories. T
 The selector defaults to the clean six-player Pluribus `NT` corpus.
 Preprocessing writes complete player-perspective hand trajectories with multiple
 supervised hero decisions rather than independent decision snapshots. Every hero
